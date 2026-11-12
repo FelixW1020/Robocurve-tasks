@@ -4,8 +4,8 @@ Working notes on the quality bar for `robocurve/benchmark-tasks`, and on what we
 task. Snapshot: 12 November 2026. Read this before choosing, designing or submitting a task. These are
 private team notes: keep them out of any task pull request, because review is blind.
 
-Sections 1 to 10 cover the acceptance bar. Section 11 has lessons and tips from building and running a task
-in the simulator. Section 12 is the status of our first task.
+Sections 1 to 10 cover the acceptance bar. Section 11 has lessons and tips from building, running and
+submitting a task. Section 12 is the status of our first task, which was submitted on 12 November.
 
 ## Sources
 
@@ -469,19 +469,50 @@ Checked with our own kinematics on the arm's URDF before using GPU time, then co
 
 ### 11.6 Handling thin sheets
 
-- **Press lightly.** Sliding the top sheet with the fingertips commanded 6 mm into the stack dragged the
-  sheet below with it. At 2 mm the sheet below moved 0.1 cm.
+- **Do not rely on friction to separate one sheet from a squared stack.** Under a fingertip every layer has
+  almost the same friction, so which layer slips is close to chance. A 6 mm press dragged two sheets; a 2 mm
+  press worked three times, then moved three sheets together on the fourth.
+- **Fanning the sheets along the shelf did not help.** Rigid sheets bridge the steps beneath them, so pressing
+  on one loaded its neighbours and several moved.
+- **What works: a sheared pile on a slick shelf.** Each sheet is offset 1.8 cm sideways, so only the top
+  sheet's edge sticks out, and a pinch 1.1 cm deep cannot take a second sheet. To bring the next sheet out,
+  press on the pile and slide all of it: with the shelf top slicker than card on card (0.16 against 0.30), the
+  whole pile moving together is the reliable outcome.
 - **A sheet slid past its balance point over an edge tips and slides down by itself,** and came to rest flat
   against the stand in the tray below, from both a 6 cm and a 12 cm stand.
-- **Slide, then pinch.** Slide the top sheet 4.5 cm so its edge overhangs (its centre stays on the stack),
-  pinch 2.2 cm in from that edge with the fingers closing vertically, and lift straight up. Nothing below
-  moves.
+- **Pinch the overhanging edge level and lift straight up.** With the fingers closing vertically on an edge
+  that overhangs the shelf, nothing below moves.
+- **Leave room for the landing.** A sheet tipping off a 15 cm shelf sometimes landed 3 cm further out and came
+  to rest on the tray's outer wall. Trays 17 cm deep, for a 10.5 cm sheet, fixed that.
 - **Opening part-way does not release a sheet.** With the gripper opened to about 4 cm, the edge jammed
   between the fingers, the sheet swung down and ended leaning on the tray wall (tilt 14.6 degrees, score 0).
 - **The release that works:** lower the sheet until its far edge rests on the stand's edge, open fully, back
   the hand away. The sheet landed flat (tilt 0.0 degrees).
 
-### 11.7 Our run log
+### 11.7 Scoring, Dream-1 and submitting
+
+- **Dream-1 took the shortcut.** In the full run its left arm pushed the whole pile off the shelf into the tray
+  below within 45 seconds. With the wrong-tray penalty that is 1 right and 3 wrong, a score of 0. Without the
+  penalty it would have earned 0.25 for the one sheet that happened to match.
+- **Make a sheet rest on the tray to count.** Requiring its lowest point within 6 mm of the tray's floor rules
+  out a sheet held above the tray, without having to track the grippers.
+- **Record a shortcut run yourself.** A scripted "sweep the pile off the shelf" run that scores 0 is cheap
+  evidence that the obvious cheat earns nothing.
+- **Lock the scorer before the Dream-1 run**, and run the demos again afterwards, so every reported score comes
+  from the final rule.
+- **Test Dream-1 with 200 steps first.** It confirmed the key and the plumbing in under a minute. The full
+  2,400-step run took 7 minutes.
+- **The Dream API key goes on the instance**, in `~/.dreamlabs/credentials` as `DREAM_API_KEY=...`, saved with
+  `read -s` so it stays out of the shell history. The team token goes in an environment variable for the upload
+  command only. Keep both out of chats and files.
+- **Order of submission:** upload the media first (it writes the media ID into `task.json`), then branch from
+  the current `upstream/main`, commit only the task folder, push, and open the pull request.
+- **Check before committing:** every `task.json` field within the intake limits, the instruction identical in
+  the code, `task.json` and README, no cache files, and no names or home paths in the task's text.
+- **Use cases in the README are optional by the rules** but common in accepted tasks. Ours has "Where this comes
+  up" and "What it measures" sections.
+
+### 11.8 Our run log
 
 | Run | Setup | Result |
 |---|---|---|
@@ -489,24 +520,51 @@ Checked with our own kinematics on the arm's URDF before using GPU time, then co
 | One-handed slide | 6 cm stand, 6 mm press | Top sheet flat in its tray, sheet below dragged in with it; 0.167 |
 | Two-handed pick, first release | 12 cm stand, opened to 4 cm at 11.5 cm height | Sheet left leaning on the tray wall; 0 |
 | Two-handed pick, new release | 12 cm stand, far edge set on the stand, full open | Sheet flat in its tray, others moved 0.1 cm or less; 0.167 in 290 steps |
+| Six sheets, squared stack on a shelf | 15 cm shelf, three trays in a row | Three sorted; the fourth slide moved three sheets together; 0.5 |
+| Six sheets, fanned along the shelf | Same shelf, sheets overlapping in a row | Sheets dragged each other; 0.167 |
+| Four sheets, sheared pile, slick shelf | Edge pinch, pile pushed one step per sheet | All four flat in their own trays; 1.0, success at step 941 (47 s) |
+| Same, second pile order | Yellow, pink, white, yellow from the top | All four flat in their own trays; 1.0, success at step 909 (45 s) |
+| Dream-1 test | 200 steps | Ran without errors; 0 |
+| Dream-1 full run | 2,400 steps, final scoring | Swept the pile into one tray; 0.0 |
+| Scripted sweep shortcut | Left hand pushes the pile off the shelf | 0.0 |
 
 ## 12. Status of our first task
 
-Task folder: `tasks/sort-papers-by-color/` in the `benchmark-tasks` fork (uncommitted). Files: `task.py`,
-`sheetkit.py`, `pick_demo.py`, `README.md`.
+**Submitted on 12 November 2026.** Pull request https://github.com/robocurve/benchmark-tasks/pull/1826, task ID
+TK-VP3DM4, media ID M-4ZJ6W8. The intake bot replied "Received ... and waiting for review" about 20 seconds
+after the pull request was opened.
 
-**Working**
+Task folder: `tasks/sort-papers-by-color/` on branch `sort-papers-by-color` of the `benchmark-tasks` fork. Files:
+`task.py`, `sheetkit.py`, `pick_demo.py`, `README.md`, `task.json`.
 
-- The scene: six sheets on a 12 cm stand left of centre, three trays around it, two stack orders.
-- The two-handed pick for the top sheet into the tray on the stand's right.
+**What was submitted**
 
-**Open**
+- The scene: a 15 cm shelf with a slick top, a sheared pile of four A6 card sheets at its near end, three trays
+  in a row along its right side.
+- Scoring: 0.25 per sheet lying flat in the tray of its own color, minus 0.25 per sheet in a wrong tray, never
+  below 0. A sheet must rest on the tray's floor, so one held above a tray does not count.
+- Category: Impact on jobs, citing O*NET 43-9061.00 Office Clerks, General (about 2.6 million US workers).
 
-- The pick reaches only the tray on the stand's right. Decided on 12 November: replace the stand with a
-  longer shelf and put the three trays in a row along its right side, so the same pick serves every color.
-  (The alternative, sliding two colors off with one hand, would have made the pick look optional.) The right
-  hand's reach at the two end trays still has to be checked.
-- Loop the pick over all six sheets and both stack orders.
-- Final scoring: penalize a sheet in the wrong tray, require the hands to be clear, add partial-credit tiers.
-- The case for the category (office and file clerks sorting documents), with sources.
-- Dream-1 run, demo video, screenshot, `task.json`, then the pull request.
+**Results under the final scoring rule**
+
+| Run | Score | Notes |
+|---|---|---|
+| Scripted demo, pile order A | 1.0 | Success at step 941 (47 s) |
+| Scripted demo, pile order B | 1.0 | Success at step 909 (45 s), same script |
+| Dream-1, 2,400 steps | 0.0 | The left arm swept the whole pile into one tray by about 45 s |
+| Scripted sweep shortcut | 0.0 | All four sheets in or over one tray |
+
+**Known weak points, accepted at submission**
+
+- A reviewer may read "sort by color" as a perception task despite the thin-sheet handling.
+- Two arms are not needed by construction: one hand could pinch a sheet and also push the pile.
+- A sheared pile on a slick shelf may look contrived next to how clerks sort paper.
+
+**If it comes back**
+
+- "Not accepted": feedback arrives on the pull request; push a revision to the same branch within 48 hours.
+- "Not accepted: final": the pull request is closed; reply within 48 hours to ask for a human review.
+- While it waits for review, do not push to the branch: changes are not picked up.
+- Read the decision with `gh pr view 1826 --repo robocurve/benchmark-tasks --comments`.
+
+The videos, screenshot and result files are kept locally in `~/benchmark-tasks/notes/submission/`.
