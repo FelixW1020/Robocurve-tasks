@@ -1,8 +1,11 @@
 # What gets a Robocurve task accepted
 
-Working notes on the quality bar for `robocurve/benchmark-tasks`. Snapshot: 12 November 2026.
-Read this before choosing, designing or submitting a task. It is local only (excluded from git) and must
-never go into a pull request.
+Working notes on the quality bar for `robocurve/benchmark-tasks`, and on what we learned building our first
+task. Snapshot: 12 November 2026. Read this before choosing, designing or submitting a task. These are
+private team notes: keep them out of any task pull request, because review is blind.
+
+Sections 1 to 10 cover the acceptance bar. Section 11 has lessons and tips from building and running a task
+in the simulator. Section 12 is the status of our first task.
 
 ## Sources
 
@@ -15,8 +18,9 @@ never go into a pull request.
 Counts below are measured. Sections 6 and 8 are my reading of the evidence. Acceptance comments carry no
 reasons, so "why it passed" is inferred from what accepted tasks share and from what rejections cite.
 
-The companion file [accepted-tasks.md](accepted-tasks.md) lists all 91 accepted tasks with category, run
-limit and instruction. Check a new idea against it first.
+A companion file, `accepted-tasks.md`, lists all 91 accepted tasks with category, run limit and instruction.
+It is kept locally in `~/benchmark-tasks/notes/` and is not in this repository. Check a new idea against it
+first.
 
 ## 1. How hard it is
 
@@ -372,3 +376,137 @@ gh pr list --repo robocurve/benchmark-tasks --state merged --limit 1000 --json n
 gh api "repos/robocurve/benchmark-tasks/issues/comments?per_page=100&sort=created&direction=desc"   # latest reviews
 gh pr view <number> --repo robocurve/benchmark-tasks --comments                                     # one review
 ```
+
+## 11. Lessons and tips from building our first task
+
+From one working session on 12 November 2026: a paper-sorting scene taken from an idea to a scripted
+two-handed pick that works in the simulator. Numbers are from our own runs on an L40S instance.
+
+### 11.1 Shaping an idea so it can pass
+
+- **Find the physical difficulty first.** "Sort papers by color" alone is what reviewers reject as "Difficulty
+  isn't robotic". The version worth building makes the paper handling the hard part: a flat 0.5 mm sheet
+  cannot be picked from above, so the robot has to slide it out and pinch its edge.
+- **Use the real object, not a block.** A rejected card-dealing task used 16 mm blocks for cards and a
+  rejected printer task used a solid block for paper. We use real sheets: A6, 400 gsm card, 0.5 mm, 6.2 g.
+  Floppy 80 gsm paper cannot be simulated faithfully as a rigid plate; heavy card is real paper that is close
+  to rigid at this size, and the fidelity note says so.
+- **A fixed layout can be learned by rote.** Reviewers flagged a task whose target always started in the same
+  slot. Give the task a second layout ("lot") from the start; ours is a second stack order.
+- **Search for duplicates with `gh` as well as the board.** Pull request titles and text cover pending tasks:
+  `gh pr list --repo robocurve/benchmark-tasks --state all --search "<words>"`.
+- **Test the scorer against the cheat, early.** Our first run scored 0.167 while a wrong-color sheet lay in
+  the same tray. The provisional rule did not penalize it. A simulator run found that in one try.
+
+### 11.2 Instance and tooling
+
+- **Start from the walkthrough's launchable**, not a blank instance. Ours came up as `l40s-48gb.1x` with a
+  251 GB data disk.
+- **"Running" is not "ready".** After Brev shows the instance running, the setup script keeps installing for
+  ten minutes or more and ends with a warm-up run. Wait for `=== [yam-setup] done` in `/data/yam-setup.log`.
+  Until then `inspect-robots` does not exist.
+- **Brev CLI on a Mac without Apple's Command Line Tools:** Homebrew cannot build it. Download the release
+  from `github.com/brevdev/brev-cli`, check it against the published checksum, and put `brev` on your PATH.
+- **Working from your own terminal:** `brev login`, `brev ls`, then `ssh <instance>` and `scp` work directly;
+  the CLI maintains the SSH configuration.
+- **Non-interactive shells need the environment:** start remote commands with
+  `source /data/IsaacLab-Arena/yam.env`. Interactive shells get it from `.bashrc`.
+- **Long runs:** start them with `nohup setsid ... > log 2>&1 &` and poll the log, so a dropped connection
+  does not kill the run.
+- **`pgrep -f` matches its own command line** when run over SSH. Write the pattern as `"[p]ick_demo.py"`.
+  We reported runs as "still running" that had already finished because of this.
+- **Run time:** the first run with a window took about 3.5 minutes to start. Later runs took about 1.5
+  minutes in total for 17 seconds of simulated motion.
+- **The instance bills while it is up.** Stop it when idle; do not delete it.
+
+### 11.3 Watching and inspecting runs
+
+- **Live view:** `brev port-forward <instance> -p 6080:6080`, open `http://127.0.0.1:6080/vnc.html`. The
+  password is in `~/yam-desktop-password` on the instance. Copy it with
+  `ssh <instance> 'cat ~/yam-desktop-password' | tr -d '\n' | pbcopy` and paste it straight away: copying
+  anything else first replaces it.
+- **A run shows on that desktop only with `-E headless=false`** (or `headless=False` in your own runner).
+- **Videos:** `inspect-robots video <log>.json` writes one MP4 per camera into `~/yam-eval/frames/<run>/`. In
+  our runs the files were named like `~f1~scene-0-e0~top_cam.mp4`, not the name in the walkthrough's
+  screenshot command, so list the folder first.
+- **Camera frames are 320 x 176.** To judge a run, pull several frames with `ffmpeg -ss <t>` and tile them.
+- **Trial reports** are served from `~/yam-eval` on port 8300; keep `--log-dir ~/yam-eval` to see runs there.
+- **Have your runner write a result file** with where every object ended (position, tilt, how far it moved).
+  That showed at once that the second sheet moved 0.1 cm in the pick and went into the wrong tray in the slide.
+
+### 11.4 Simulator facts that cost us time
+
+- **`yam_arena.scene` can only be imported after Isaac Sim has started.** Import it inside the function that
+  uses it, after `emb.reset(...)`. Importing it at the top of a runner fails with a `pxr` import error.
+- **Every task-file object gets one rubber-like material (friction 1.2).** For anything that must slide,
+  hook `yam_arena.scene.task_object` and build the object with the stock cuboid spawner plus your own
+  `RigidBodyMaterialCfg(static_friction, dynamic_friction, friction_combine_mode="max")`. The stock state
+  reporting then works unchanged. The robot's fingers have no material of their own (PhysX default 0.5).
+- **`yam_scripted` only plays straight-down grips** (position, finger, yaw). A `demo()` that returns `{}`
+  keeps both arms still, which makes a free scene check. Any other grip needs your own runner built on
+  `yam_arena_embodiment(...)`, `ik.solve` and `pack`, as the accepted `dual-latch-lid` task does.
+- **Check the API on the instance, not from memory.** The instance's package was at a different commit from
+  our local copy. A one-minute script that imports the modules and loads the task file there saves a
+  failed start.
+- **Thin plates were stable:** six 0.5 mm sheets stacked on a stand sat still with a 3 mm contact offset,
+  32 position iterations and light damping.
+- **`"lamp"` and the camera and robot names are reserved** object names.
+
+### 11.5 Arm reach
+
+Checked with our own kinematics on the arm's URDF before using GPU time, then confirmed in the simulator.
+
+- **Straight-down grips** reach a wide area in front of the arms up to about 18 cm tool height.
+- **Level grips are out of reach below about 9 to 10 cm above the table.** To pinch something from the side,
+  raise it. Our stand is 12 cm tall for this reason.
+- **A level grip pointing across the table needs the target on the far side of centre from that arm.** For
+  the right hand pointing left, joint margin was 0.28 rad at y = +5 cm, 0.04 rad at y = -7.5 cm, and the pose
+  was unreachable at y = -15 cm. So the stand sits left of centre and the right hand picks.
+- **Low level poses run out of range:** the same grip at 9.5 cm height had 0.08 rad of margin.
+- **Straight-line moves can pass through unreachable poses** when the hand also turns. Swinging joint by
+  joint to an IK solution found from a nearby seed worked; the straight-line version failed by 30 mm.
+- **Finite-difference IK scans are slow.** Check the specific poses of the plan, not a grid.
+
+### 11.6 Handling thin sheets
+
+- **Press lightly.** Sliding the top sheet with the fingertips commanded 6 mm into the stack dragged the
+  sheet below with it. At 2 mm the sheet below moved 0.1 cm.
+- **A sheet slid past its balance point over an edge tips and slides down by itself,** and came to rest flat
+  against the stand in the tray below, from both a 6 cm and a 12 cm stand.
+- **Slide, then pinch.** Slide the top sheet 4.5 cm so its edge overhangs (its centre stays on the stack),
+  pinch 2.2 cm in from that edge with the fingers closing vertically, and lift straight up. Nothing below
+  moves.
+- **Opening part-way does not release a sheet.** With the gripper opened to about 4 cm, the edge jammed
+  between the fingers, the sheet swung down and ended leaning on the tray wall (tilt 14.6 degrees, score 0).
+- **The release that works:** lower the sheet until its far edge rests on the stand's edge, open fully, back
+  the hand away. The sheet landed flat (tilt 0.0 degrees).
+
+### 11.7 Our run log
+
+| Run | Setup | Result |
+|---|---|---|
+| Scene only | 6 cm stand, arms still | Loads; stack still; score 0 |
+| One-handed slide | 6 cm stand, 6 mm press | Top sheet flat in its tray, sheet below dragged in with it; 0.167 |
+| Two-handed pick, first release | 12 cm stand, opened to 4 cm at 11.5 cm height | Sheet left leaning on the tray wall; 0 |
+| Two-handed pick, new release | 12 cm stand, far edge set on the stand, full open | Sheet flat in its tray, others moved 0.1 cm or less; 0.167 in 290 steps |
+
+## 12. Status of our first task
+
+Task folder: `tasks/sort-papers-by-color/` in the `benchmark-tasks` fork (uncommitted). Files: `task.py`,
+`sheetkit.py`, `pick_demo.py`, `README.md`.
+
+**Working**
+
+- The scene: six sheets on a 12 cm stand left of centre, three trays around it, two stack orders.
+- The two-handed pick for the top sheet into the tray on the stand's right.
+
+**Open**
+
+- The pick reaches only the tray on the stand's right. Decided on 12 November: replace the stand with a
+  longer shelf and put the three trays in a row along its right side, so the same pick serves every color.
+  (The alternative, sliding two colors off with one hand, would have made the pick look optional.) The right
+  hand's reach at the two end trays still has to be checked.
+- Loop the pick over all six sheets and both stack orders.
+- Final scoring: penalize a sheet in the wrong tray, require the hands to be clear, add partial-credit tiers.
+- The case for the category (office and file clerks sorting documents), with sources.
+- Dream-1 run, demo video, screenshot, `task.json`, then the pull request.
