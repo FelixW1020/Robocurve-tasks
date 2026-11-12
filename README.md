@@ -5,7 +5,7 @@ task. Snapshot: 12 November 2026. Read this before choosing, designing or submit
 private team notes: keep them out of any task pull request, because review is blind.
 
 Sections 1 to 10 cover the acceptance bar. Section 11 has lessons and tips from building, running and
-submitting a task. Section 12 is the status of our first task, which was submitted on 12 November.
+submitting tasks. Section 12 is the status of our two tasks, both submitted on 12 November.
 
 ## Sources
 
@@ -512,7 +512,38 @@ Checked with our own kinematics on the arm's URDF before using GPU time, then co
 - **Use cases in the README are optional by the rules** but common in accepted tasks. Ours has "Where this comes
   up" and "What it measures" sections.
 
-### 11.8 Our run log
+### 11.8 Building a second task on the first
+
+The second task (file numbered pages in order) went from idea to pull request in about an hour and a half,
+because it reused the shelf, the sheared pile, the edge pinch and the release into a tray.
+
+- **Reuse the proven mechanics, change the objective.** The new parts were small: numerals on the pages,
+  setting a page down for a second pick, and scoring by order. The demo scored 1.0 on its first simulator run.
+- **Know the variant risk.** Reviewers close "variants of the same team's earlier task" for good (10% of final
+  rejections), and they compare the ability tested, not the story. We judged this task distinct because pages
+  are filed by number with a lay-aside-and-fetch step; that judgment is ours, not yet a reviewer's.
+- **Never mention your other tasks** in a task's README, context or code comments.
+- **Numerals without a font or a texture.** Each numeral is a few dark rectangles drawn 0.1 mm above the page,
+  under the same rigid body as the page but without colliders. No font file means no licence to declare. It
+  needs a custom spawner; following the pattern of the accepted `dual-latch-lid/partkit.py` made it load first
+  time. At 9 cm tall the numerals read clearly in the 320 x 176 top camera.
+- **A custom-spawned object must report its own state.** Hook `yam_arena.scene.object_states` too and return
+  the body's pose, with a bounding box computed from its size.
+- **Set a page down so it can be picked up again.** Lay it on the shelf with the same 1.8 cm of edge sticking
+  out. Laid flat with no overhang, it could not be pinched.
+- **Push the pile only just before taking from it.** If the next page already sticks out when another page is
+  released above the pile, the released page lands on that overhang. Pushing lazily keeps the edge flush.
+- **Make order-based scoring punish a dump.** "0.25 per page in order from the bottom" alone lets a pile swept
+  into the tray score 0.25 whenever page 4 happens to land first. Subtracting the out-of-order pages in the tray
+  makes any dump score 0.
+- **Choose pile orders that force the new step.** Both orders need two pages laid aside before page 4 can be
+  filed; an order that needs none would not test the task.
+- **Dream-1 fails differently on similar scenes.** On the color task it swept the pile into a tray; on this one
+  its arms hovered and took nothing. Describe what it actually did in `scores`.
+- **Save the team credentials once.** They are in `~/.robocurve.env` on Felix's Mac (private, outside any repo);
+  `source ~/.robocurve.env` before `tools/upload_media.py`. Never put the token in a repo, these notes or a chat.
+
+### 11.9 Our run log
 
 | Run | Setup | Result |
 |---|---|---|
@@ -527,25 +558,29 @@ Checked with our own kinematics on the arm's URDF before using GPU time, then co
 | Dream-1 test | 200 steps | Ran without errors; 0 |
 | Dream-1 full run | 2,400 steps, final scoring | Swept the pile into one tray; 0.0 |
 | Scripted sweep shortcut | Left hand pushes the pile off the shelf | 0.0 |
+| Second task: demo, first run | Numbered pages, order 2-4-1-3 | 1.0, success at step 1,307 (65 s) |
+| Second task: demo, order 3-1-4-2 | Same script | 1.0, success at step 1,306 |
+| Second task: sweep shortcut | Pile pushed into the tray | Three pages out of order in the tray; 0.0 |
+| Second task: Dream-1 full run | 2,400 steps | Arms hovered, no page taken; 0.0 |
 
-## 12. Status of our first task
+## 12. Status of our tasks
 
-**Submitted on 12 November 2026.** Pull request https://github.com/robocurve/benchmark-tasks/pull/1826, task ID
-TK-VP3DM4, media ID M-4ZJ6W8. The intake bot replied "Received ... and waiting for review" about 20 seconds
-after the pull request was opened.
+Both were submitted on 12 November 2026 and received by the intake bot within about 20 seconds.
 
-Task folder: `tasks/sort-papers-by-color/` on branch `sort-papers-by-color` of the `benchmark-tasks` fork. Files:
-`task.py`, `sheetkit.py`, `pick_demo.py`, `README.md`, `task.json`.
+| Task | Folder and branch | Pull request | Task ID | Media ID | Status on 12 Nov |
+|---|---|---|---|---|---|
+| Sort colored sheets into trays | `sort-papers-by-color` | https://github.com/robocurve/benchmark-tasks/pull/1826 | TK-VP3DM4 | M-4ZJ6W8 | Waiting for review |
+| File numbered pages in order | `file-pages-in-order` | https://github.com/robocurve/benchmark-tasks/pull/1829 | TK-F4UYEZ | M-5FAWZ7 | Waiting for review |
 
-**What was submitted**
+Each folder holds `task.py`, `sheetkit.py`, `pick_demo.py`, `README.md` and `task.json`. Both tasks use the same
+rig: a 15 cm shelf with a slick top, a sheared pile of four A6 card sheets at its near end, and trays on the table
+along its right side. Both are in the category Impact on jobs, citing O*NET 43-9061.00 Office Clerks, General
+(about 2.6 million US workers).
 
-- The scene: a 15 cm shelf with a slick top, a sheared pile of four A6 card sheets at its near end, three trays
-  in a row along its right side.
-- Scoring: 0.25 per sheet lying flat in the tray of its own color, minus 0.25 per sheet in a wrong tray, never
-  below 0. A sheet must rest on the tray's floor, so one held above a tray does not count.
-- Category: Impact on jobs, citing O*NET 43-9061.00 Office Clerks, General (about 2.6 million US workers).
+### 12.1 Sort colored sheets into trays
 
-**Results under the final scoring rule**
+- Three trays in a row, one per color. Score: 0.25 per sheet lying flat in the tray of its own color, minus 0.25
+  per sheet in a wrong tray, never below 0.
 
 | Run | Score | Notes |
 |---|---|---|
@@ -554,17 +589,31 @@ Task folder: `tasks/sort-papers-by-color/` on branch `sort-papers-by-color` of t
 | Dream-1, 2,400 steps | 0.0 | The left arm swept the whole pile into one tray by about 45 s |
 | Scripted sweep shortcut | 0.0 | All four sheets in or over one tray |
 
-**Known weak points, accepted at submission**
+### 12.2 File numbered pages in order
 
-- A reviewer may read "sort by color" as a perception task despite the thin-sheet handling.
-- Two arms are not needed by construction: one hand could pinch a sheet and also push the pile.
-- A sheared pile on a slick shelf may look contrived next to how clerks sort paper.
+- One tray below the pile; the rest of the shelf is free for laying pages aside. Pages carry numerals 1 to 4 and
+  start out of order. Score: 0.25 per page in order from the bottom of the tray's pile (4, then 3, 2, 1), minus
+  0.25 per other page in the tray, never below 0.
 
-**If it comes back**
+| Run | Score | Notes |
+|---|---|---|
+| Scripted demo, pile order 2-4-1-3 | 1.0 | Success at step 1,307 (65 s); six moves, two pages laid aside |
+| Scripted demo, pile order 3-1-4-2 | 1.0 | Success at step 1,306, same script |
+| Dream-1, 2,400 steps | 0.0 | Both arms reached toward the pile and the tray; no page was taken |
+| Scripted sweep shortcut | 0.0 | Three pages in the tray out of order, one standing against the shelf |
+
+### 12.3 Known weak points, accepted at submission
+
+- A reviewer may read "sort by color" or "put in number order" as a perception task despite the sheet handling.
+- Two arms are not needed by construction in either task: one hand could pinch a page and also push the pile.
+- A sheared pile on a slick shelf may look contrived next to how clerks handle paper.
+- The second task may be judged a variant of the first, since the sheet handling is shared.
+
+### 12.4 If one comes back
 
 - "Not accepted": feedback arrives on the pull request; push a revision to the same branch within 48 hours.
 - "Not accepted: final": the pull request is closed; reply within 48 hours to ask for a human review.
-- While it waits for review, do not push to the branch: changes are not picked up.
-- Read the decision with `gh pr view 1826 --repo robocurve/benchmark-tasks --comments`.
+- While a task waits for review, do not push to its branch: changes are not picked up.
+- Read a decision with `gh pr view <number> --repo robocurve/benchmark-tasks --comments`.
 
-The videos, screenshot and result files are kept locally in `~/benchmark-tasks/notes/submission/`.
+The videos, screenshots and result files are kept locally in `~/benchmark-tasks/notes/submission/`.
