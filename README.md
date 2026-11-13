@@ -5,7 +5,8 @@ task. Snapshot: 12 November 2026. Read this before choosing, designing or submit
 private team notes: keep them out of any task pull request, because review is blind.
 
 Sections 1 to 10 cover the acceptance bar. Section 11 has lessons and tips from building, running and
-submitting tasks. Section 12 is the status of our two tasks, both submitted on 12 November.
+submitting tasks (11.10 is the egg-carton task). Section 12 is the status of our tasks: two submitted on
+12 November and a third on 13 November.
 
 ## Sources
 
@@ -563,19 +564,99 @@ because it reused the shelf, the sheared pile, the edge pinch and the release in
 | Second task: sweep shortcut | Pile pushed into the tray | Three pages out of order in the tray; 0.0 |
 | Second task: Dream-1 full run | 2,400 steps | Arms hovered, no page taken; 0.0 |
 
+### 11.10 Third task: unpacking an egg carton
+
+Built on 12 and 13 November: open a snap-shut half-dozen carton and move six eggs into a basket. It needed new
+objects (eggs, a hinged carton with a snap, a basket) and a hand-off between two arms working 8 cm apart.
+
+**Choosing the idea**
+
+- **A held idea is off limits even if ours differs in detail.** Felix's idea was to fill a carton with eggs and close
+  it. Another team's "set eggs in a carton" task was sent back on 12 November, which holds the idea for 48 hours
+  (longer if they revise). Closing a carton is already accepted twice over (snap lid, carton flaps), and two later
+  carton-closing tasks were closed as duplicates. We reversed the direction: unpack the carton.
+- **Reviewers have a standing demand for egg tasks:** a cracked or leaking egg must earn nothing, eggs are inspected
+  before and after, and the write-up must say that a rigid simulated egg cannot crack. We score breakage from
+  impact speed (over 0.77 m/s, a 3 cm fall) and say so.
+- **Give the two-arm need a number.** The snap opens at 3 N on the lid's tab; 1.5 N there already lifts the loaded
+  carton. The one-handed control run shows it: the carton comes up with its lid, tips over and scores 0.
+
+**The robot's body, measured from its meshes**
+
+- **Fingers are 10 mm thick** (pad plus backbone) and 27 to 40 mm wide. The hand's housing is 102 x 68 mm and starts
+  only 53 mm above the fingertips. Size gaps for that: we widened the egg rows to 60 mm so a finger fits between.
+- **Two hands pointing straight down need about 17 cm between tool points.** Closer than that their wrists (link 4)
+  collide, and both arms end up 2 cm off target with no error message. Leaning one hand 30 to 40 degrees out to its
+  own side lets them work 8 cm apart.
+- **Each wrist reaches only one way of closing along an axis.** Right arm: fingers closing toward +x or -y. Left arm:
+  -x or -y. The opposite choices saturate joint 6.
+- **Straight-down reach shrinks fast with height.** At 17 cm tool height the right arm reaches x up to 36 cm only
+  within about 15 cm of its own side; at 13 cm it reaches the table's centre line; at 6 cm it reaches 5 cm past it.
+  Check reach at the carrying height, not only at the grasp. We turned the carton so its lid opens toward the arms
+  because the far side of the lid's arc was out of reach.
+- **The arms are soft: about 0.3 N per mm at the tool.** A fingertip sent 1.5 mm into a tab presses with half a
+  newton. To hold with 5 N, send it 15 mm past contact. The lag of a hand behind its target tells you the force.
+- **A soft press on an overhanging tab tips a light object.** Prop the tab on a rib down to the table, come straight
+  down onto it, and work out which edge the object would tip about before placing the tab.
+
+**Building objects**
+
+- **`eggkit.py`** builds loose bodies from boxes and capsules, with hinged flaps. An egg is one capsule; the carton
+  is 25 boxes plus a lid on a hinge. It follows the accepted kits (`partkit.py`) and loaded on the first run.
+- **A snap as a hinge spring** that the task file switches off once the lid has turned 4 degrees. Accepted kits also
+  change joint stiffness at run time (`write_joint_stiffness_to_sim_index`), so there is precedent.
+- **A part pinched between two pad points turns freely about the line through them.** We use that twice: the lid's
+  tab turns in the pinch while the hand follows the lid's arc, and an egg held by its cap rolls onto its side while
+  the hand moves along the matching arc.
+- **Lying capsules creep on loose objects.** An egg lying still on any loose (dynamic) body started rolling at a
+  steady 15 mm/s; on the fixed table or a fixed box it stayed put. Mass, friction mode and contact offset made no
+  difference. We made the basket fixed and turned off gyroscopic forces and lowered solver iterations on the eggs.
+  Eggs still wander a few centimetres after being laid down. Felix's call: good enough, ship it.
+- **An egg let go standing falls over in a random direction** and rolls into the next egg's place. Laying it down
+  under control fixed the worst of it.
+
+**Debugging**
+
+- **Log commanded against actual tool position and finger gap every two steps.** That one trace showed the hands
+  2 cm off target (collision), the fingers closing to 25 mm on a 30 mm tab (not gripping), and the carton lifting.
+- **Check arm-to-arm clearance offline** from the collision meshes before a run (`work/armclear.py` with the script
+  check). It reproduced the wrist collision in seconds.
+- **A still-arms probe with several variants in one scene** answers a physics question in one four-minute run: six
+  pads built six ways, one egg on each.
+- **Do not name a script `inspect.py`** (it shadows the standard module and the simulator fails to import), and run
+  probes with `python -u`: a script that ends with `os._exit` loses buffered prints.
+- **If `brev` is logged out,** plain SSH still works: `ssh -N -L 6080:127.0.0.1:6080 <instance>` for the desktop.
+  A run someone is watching over the desktop took about three times as long.
+
+**Runs**
+
+| Run | Result |
+|---|---|
+| First load | Scene and kit loaded; nothing moved because the two wrists were colliding |
+| Lid only, hands leaning apart, light press | Carton lifted with its lid and dropped; two eggs marked broken |
+| Lid only, 3 N snap, 15 mm press, tabs 8 cm apart | Lid opened to 180 degrees; carton did not move |
+| Full demo, eggs let go standing | 1.0 once, then 0.83 (an egg came to rest on top of others) |
+| Full demo, controlled lay-down, fixed basket, layout A | 1.0, success at step 1,865 (93 s) |
+| Same, layout B | 1.0, success at step 1,862 |
+| Control: lid pulled with the base not held | 0.0: lid stayed shut, carton tipped onto its side |
+| Dream-1, 2,400 steps | 0.0: carton never opened; right gripper sat in the empty basket |
+
 ## 12. Status of our tasks
 
-Both were submitted on 12 November 2026 and received by the intake bot within about 20 seconds.
+The first two were submitted on 12 November 2026 and the third on 13 November (00:35 UTC). Each was received by the
+intake bot within a minute.
 
-| Task | Folder and branch | Pull request | Task ID | Media ID | Status on 12 Nov |
+| Task | Folder and branch | Pull request | Task ID | Media ID | Status |
 |---|---|---|---|---|---|
-| Sort colored sheets into trays | `sort-papers-by-color` | https://github.com/robocurve/benchmark-tasks/pull/1826 | TK-VP3DM4 | M-4ZJ6W8 | Waiting for review |
-| File numbered pages in order | `file-pages-in-order` | https://github.com/robocurve/benchmark-tasks/pull/1829 | TK-F4UYEZ | M-5FAWZ7 | Waiting for review |
+| Sort colored sheets into trays | `sort-papers-by-color` | https://github.com/robocurve/benchmark-tasks/pull/1826 | TK-VP3DM4 | M-4ZJ6W8 | Waiting for review (checked 13 Nov) |
+| File numbered pages in order | `file-pages-in-order` | https://github.com/robocurve/benchmark-tasks/pull/1829 | TK-F4UYEZ | M-5FAWZ7 | Waiting for review (checked 13 Nov) |
+| Unpack a snap-shut egg carton | `unpack-eggs-into-basket` | https://github.com/robocurve/benchmark-tasks/pull/1842 | TK-UCRX99 | M-VAHB4L | Waiting for review (13 Nov) |
 
-Each folder holds `task.py`, `sheetkit.py`, `pick_demo.py`, `README.md` and `task.json`. Both tasks use the same
-rig: a 15 cm shelf with a slick top, a sheared pile of four A6 card sheets at its near end, and trays on the table
-along its right side. Both are in the category Impact on jobs, citing O*NET 43-9061.00 Office Clerks, General
-(about 2.6 million US workers).
+The two paper tasks' folders each hold `task.py`, `sheetkit.py`, `pick_demo.py`, `README.md` and `task.json`. They
+use the same rig: a 15 cm shelf with a slick top, a sheared pile of four A6 card sheets at its near end, and trays
+on the table along its right side. Both are in the category Impact on jobs, citing O*NET 43-9061.00 Office Clerks,
+General (about 2.6 million US workers). The egg task's folder holds `task.py`, `eggkit.py`, `demo.py`,
+`test_scoring.py`, `README.md` and `task.json`, and is in the category Societal relatability.
 
 ### 12.1 Sort colored sheets into trays
 
@@ -602,14 +683,42 @@ along its right side. Both are in the category Impact on jobs, citing O*NET 43-9
 | Dream-1, 2,400 steps | 0.0 | Both arms reached toward the pile and the tray; no page was taken |
 | Scripted sweep shortcut | 0.0 | Three pages in the tray out of order, one standing against the shelf |
 
-### 12.3 Known weak points, accepted at submission
+### 12.3 Unpack a snap-shut egg carton
+
+- A closed half-dozen carton with six eggs, hinge toward the arms, and a fixed cloth-lined basket on its right. The
+  lid's snap opens at 3 N on its pull tab; 1.5 N there lifts the loaded carton. Score: eggs that count, divided by
+  six. An egg counts when it is unbroken (never hit at over 0.77 m/s), rests on the basket's lining, is still and
+  has been let go.
+
+| Run | Score | Notes |
+|---|---|---|
+| Scripted demo, layout A | 1.0 | Success at step 1,865 (93 s); hardest knock on an egg 0.35 m/s |
+| Scripted demo, layout B | 1.0 | Success at step 1,862, same script |
+| Control: lid pulled with the base not held | 0.0 | Lid stayed shut; carton came up with it and tipped onto its side |
+| Dream-1, 2,400 steps | 0.0 | Carton never opened; the right gripper sat in the empty basket |
+
+The eggs-dropped control was cancelled after its first egg (marked broken, score 0) at Felix's request to skip
+optional runs.
+
+### 12.4 Known weak points, accepted at submission
+
+Egg task:
+
+- A reviewer could read it as close to the other team's held egg-packing task or to RoboDojo's "fill egg holder",
+  even though ours unpacks.
+- The pull tab on the lid and the thumb tab on the base were added so the grippers can open the carton; that may
+  look contrived.
+- Eggs wander a few centimetres in the basket after being laid down, and the basket is fixed to the table.
+- The demo uses 78% of the run limit.
+
+Paper tasks:
 
 - A reviewer may read "sort by color" or "put in number order" as a perception task despite the sheet handling.
 - Two arms are not needed by construction in either task: one hand could pinch a page and also push the pile.
 - A sheared pile on a slick shelf may look contrived next to how clerks handle paper.
 - The second task may be judged a variant of the first, since the sheet handling is shared.
 
-### 12.4 If one comes back
+### 12.5 If one comes back
 
 - "Not accepted": feedback arrives on the pull request; push a revision to the same branch within 48 hours.
 - "Not accepted: final": the pull request is closed; reply within 48 hours to ask for a human review.
