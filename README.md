@@ -5,8 +5,8 @@ task. Snapshot: 12 November 2026. Read this before choosing, designing or submit
 private team notes: keep them out of any task pull request, because review is blind.
 
 Sections 1 to 10 cover the acceptance bar. Section 11 has lessons and tips from building, running and
-submitting tasks (11.10 is the egg-carton task). Section 12 is the status of our tasks: two submitted on
-12 November and a third on 13 November.
+submitting tasks (11.10 is the egg-carton task, 11.11 the straw-dispenser task). Section 12 is the status of our
+tasks: two submitted on 12 November and two more on 13 November.
 
 ## Sources
 
@@ -641,22 +641,72 @@ objects (eggs, a hinged carton with a snap, a basket) and a hand-off between two
 | Control: lid pulled with the base not held | 0.0: lid stayed shut, carton tipped onto its side |
 | Dream-1, 2,400 steps | 0.0: carton never opened; right gripper sat in the empty basket |
 
+### 11.11 Fourth task: straws from a dispenser
+
+Built on 13 November in about two hours: take straws from a lift-handle dispenser and leave one standing in each of
+five glasses. Felix's idea was "five cups and a straw dispenser"; the design choices below are what made it more
+than pick-and-place.
+
+**Shaping it**
+
+- **Wide openings read as "basic pick-and-place".** Reviewers closed a lid-on-tub task for 1 cm clearances and a
+  cup-on-tray task as "already represented". Dropping a straw into an 8 cm glass alone would go the same way, so the
+  dispenser carries the difficulty: it presents a straw only while its handle is held up (the lifter falls back
+  under its own weight), which needs one hand to hold and the other to take.
+- **Pick real objects that fit the arm's reach.** A 19.7 cm straw needs the hand 26 cm up to get its end over an
+  11 cm glass; the arm tops out near 18 cm. Short 14.6 cm bar straws with 8.5 cm rocks glasses are a real pairing
+  and fit. Work out the highest pose of the whole motion before fixing object sizes.
+- **Jobs category needs the head count stated:** bartenders, waiters and counter workers together are over 6 million.
+
+**Mechanics**
+
+- **`strawkit.py`** adds three things to the earlier kit: boxes turned by a quaternion (a sloped floor, eight-sided
+  glasses), parts fixed in place (no mass), and a part on a rail (a prismatic joint to the world, no articulation
+  needed). All three loaded on the first run.
+- **A leaning hand reaches higher and further than a straight-down one.** Leaning 45 degrees out to its own side,
+  the right hand had 0.4 to 1.0 rad of joint margin at 15 cm height across the table's centre, where a straight-down
+  hand has none.
+- **Turning the wrist turns what is pinched.** A rod pinched across its width stays square to the fingers, so
+  tilting the hand 45 degrees slants the straw 45 degrees, low end on the side the hand leans to.
+- **A rod stays in a cup only if more than half of it is inside when let go.** Slide it in along its own length at
+  a fixed slant; rotating it about the rim hits the far wall.
+- **Anything a moving part can carry, it will.** The lifter's rear lip picked up the next straw in the queue and
+  threw it out. Make the faces that pass a queue plain walls, and seat the front item so the next one rests on the
+  fixed floor.
+- **The hand lags about 1 cm on a fast combined lift-and-turn,** enough to dip a held rod into whatever is below.
+  Make such turns over open table, slowly (2 s), and pause 0.2 s after them.
+- **A light rod pinched off-centre yaws a few degrees as the fingers close.** Leave centimetres, not millimetres,
+  around its far end.
+
+**Runs**
+
+| Run | Result |
+|---|---|
+| Still arms | Loaded first time; straws queued, one on the lifter, glasses standing |
+| Full demo, first lifter | 0.8: two straws thrown out by the lifter's rear lip, supply ran short |
+| Full demo, reshaped lifter | 0.8: fourth straw caught the dispenser's wall during the wrist turn |
+| Full demo, turn over open table | 1.0, success at step 1,306 (65 s) |
+| Dream-1, 2,400 steps | 0.0: handle never raised, no straw taken (7 minutes) |
+
 ## 12. Status of our tasks
 
-The first two were submitted on 12 November 2026 and the third on 13 November (00:35 UTC). Each was received by the
-intake bot within a minute.
+The first two were submitted on 12 November 2026, the third on 13 November at 00:35 UTC and the fourth at 01:31 UTC.
+Each was received by the intake bot within a minute.
 
 | Task | Folder and branch | Pull request | Task ID | Media ID | Status |
 |---|---|---|---|---|---|
 | Sort colored sheets into trays | `sort-papers-by-color` | https://github.com/robocurve/benchmark-tasks/pull/1826 | TK-VP3DM4 | M-4ZJ6W8 | Waiting for review (checked 13 Nov) |
 | File numbered pages in order | `file-pages-in-order` | https://github.com/robocurve/benchmark-tasks/pull/1829 | TK-F4UYEZ | M-5FAWZ7 | Waiting for review (checked 13 Nov) |
 | Unpack a snap-shut egg carton | `unpack-eggs-into-basket` | https://github.com/robocurve/benchmark-tasks/pull/1842 | TK-UCRX99 | M-VAHB4L | Waiting for review (13 Nov) |
+| Put a straw in each of five drinks | `put-a-straw-in-each-cup` | https://github.com/robocurve/benchmark-tasks/pull/1844 | TK-F225WD | M-K89T7K | Waiting for review (13 Nov) |
 
 The two paper tasks' folders each hold `task.py`, `sheetkit.py`, `pick_demo.py`, `README.md` and `task.json`. They
 use the same rig: a 15 cm shelf with a slick top, a sheared pile of four A6 card sheets at its near end, and trays
 on the table along its right side. Both are in the category Impact on jobs, citing O*NET 43-9061.00 Office Clerks,
 General (about 2.6 million US workers). The egg task's folder holds `task.py`, `eggkit.py`, `demo.py`,
-`test_scoring.py`, `README.md` and `task.json`, and is in the category Societal relatability.
+`test_scoring.py`, `README.md` and `task.json`, and is in the category Societal relatability. The straw task's folder
+is the same with `strawkit.py` in place of `eggkit.py`, in the category Impact on jobs (bartenders, waiters and
+counter workers, over 6 million US workers together).
 
 ### 12.1 Sort colored sheets into trays
 
@@ -700,7 +750,27 @@ General (about 2.6 million US workers). The egg task's folder holds `task.py`, `
 The eggs-dropped control was cancelled after its first egg (marked broken, score 0) at Felix's request to skip
 optional runs.
 
-### 12.4 Known weak points, accepted at submission
+### 12.4 Put a straw in each of five drinks
+
+- A fixed dispenser with six short straws and a lifter that raises the front straw 3 cm only while its handle is
+  held up; five loose rocks glasses to its right. Score: 0.2 per glass that stands upright, was never tipped over,
+  and holds exactly one straw that is still and has been let go.
+
+| Run | Score | Notes |
+|---|---|---|
+| Scripted demo, layout A | 1.0 | Success at step 1,306 (65 s); straws leaning at 49 to 51 degrees |
+| Dream-1, 2,400 steps | 0.0 | Handle never raised; no straw taken |
+
+Layout B and the let-go control were checked offline for reach only, at Felix's request to skip optional runs.
+
+### 12.5 Known weak points, accepted at submission
+
+Straw task:
+
+- A reviewer may see straws into glasses as basic pick-and-place despite the hold-the-handle dispenser.
+- The dispenser is our own simplified design (six straws in one layer), not a model of a named product.
+- Short straws and short glasses were chosen to fit the arm's reach.
+- Only one layout was recorded in the simulator, and no control run.
 
 Egg task:
 
@@ -718,7 +788,7 @@ Paper tasks:
 - A sheared pile on a slick shelf may look contrived next to how clerks handle paper.
 - The second task may be judged a variant of the first, since the sheet handling is shared.
 
-### 12.5 If one comes back
+### 12.6 If one comes back
 
 - "Not accepted": feedback arrives on the pull request; push a revision to the same branch within 48 hours.
 - "Not accepted: final": the pull request is closed; reply within 48 hours to ask for a human review.
