@@ -5,8 +5,8 @@ task. Snapshot: 12 November 2026. Read this before choosing, designing or submit
 private team notes: keep them out of any task pull request, because review is blind.
 
 Sections 1 to 10 cover the acceptance bar. Section 11 has lessons and tips from building, running and
-submitting tasks (11.10 is the egg-carton task, 11.11 the straw-dispenser task). Section 12 is the status of our
-tasks: two submitted on 12 November and two more on 13 November.
+submitting tasks (11.10 is the egg-carton task, 11.11 the straw-dispenser task, 11.12 the book-shelving task).
+Section 12 is the status of our tasks: two submitted on 12 November and three more on 13 November.
 
 ## Sources
 
@@ -688,10 +688,63 @@ than pick-and-place.
 | Full demo, turn over open table | 1.0, success at step 1,306 (65 s) |
 | Dream-1, 2,400 steps | 0.0: handle never raised, no straw taken (7 minutes) |
 
+### 11.12 Fifth task: shelving books by spine code
+
+Built on 13 November in about an hour and a half: stand four flat-lying pocket books upright on a shelf in
+alphabetical order of the four-letter codes on their spines. Felix's idea was "rectangular objects with four letters
+on the spine, stacked randomly, sorted alphabetically onto a shelf".
+
+**What the board said first**
+
+- Another team's "shelve three returned books upright and brace the row with a bookend" (pull request 298) was back
+  under review after a revision. It takes books that already stand and accepts any order. Its reviewer noted that
+  BEHAVIOR-1K has a "re-shelving library books" task and that library jobs total under 500,000 workers, and asked
+  for the category Societal relatability.
+- A "library call number" task (pull request 1267) was closed for good for using 5 cm unlabelled blocks. The reviewer
+  wrote that a meaningful version needs realistic books and readable call numbers. We took that as the brief.
+- Our own "file numbered pages in order" is a neighbour, so the variant risk is real. What we changed to be
+  different: the books must be turned from flat to upright, and each goes straight to its own place with no laying
+  aside.
+
+**Mechanics**
+
+- **A level, forward-pointing hand can stand a flat object up.** Fingers one above the other pinch an edge; a
+  quarter turn of the wrist (joint 6 from -1.57 to 0) stands the object upright. Only that turn direction is within
+  the joint's range, so the pile must lie with heads to the left for the books to end head up.
+- **Where that hand works:** only across the centre line from its own base. For the right arm, tool points 5 to
+  22 cm left of centre and 33 to 48 cm out, from 5.5 to about 17 cm above the table. Everything had to fit in that
+  band, which is why the books are pocket format (12 cm tall) and not full-size paperbacks.
+- **The level hand's body reaches 5 cm below the pinch,** so it cannot work lower than about 5.5 cm above the
+  table. The pile's stand is 4.5 cm tall for that reason.
+- **A loaded level arm sinks about 1.2 cm and its hand rolls about 6 degrees.** Both showed in the first runs: the
+  book's bottom edge caught the shelf's board, and the book leaned 6 degrees into the shelf's end wall. Adding
+  1.2 cm to carrying heights and 6 degrees to the wrist turn brought books to within 1 degree of upright.
+- **Lift well clear before drawing an object off a pile.** Drawn out at pick height, the sagging book dragged the
+  next two off the pile.
+- **The first joint-space swing can sweep through the scene.** It knocked the top book off once. Aim it at a point
+  away from everything, and check hand-to-object clearance offline for that move.
+- **Letters without a font:** a 5 x 7 block alphabet drawn as thin boxes that do not collide (`bookkit.py` marks).
+  At 320 x 176 they are crisp in the wrist camera at working distance and too small for the top camera, which the
+  write-up says.
+- **Success ends the episode at once.** The last book was scored as soon as the hand backed away, before the final
+  push home, so the video ends with its spine still sticking out 1.8 cm.
+
+**Runs**
+
+| Run | Result |
+|---|---|
+| First load | Loaded; first book stood upright to 6 degrees, then caught the shelf's board; 0 |
+| Carry height raised | Book leaned into the shelf's end wall; 0 |
+| Open right end, wider gaps, wrist turn corrected | Hand's first swing knocked the top book off; 0 |
+| First swing rerouted | First book shelved; drawing it out had dragged the next two off the pile; 0.25 |
+| Books lifted 4 cm before drawing out | Three shelved in order; hand could not get down to the bottom book; 0.75 |
+| Stand raised to 4.5 cm | 1.0, success at step 1,134 (57 s) |
+| Dream-1, 2,400 steps | 0.0: a gripper went to the top of the pile several times; no book left it (6 minutes) |
+
 ## 12. Status of our tasks
 
-The first two were submitted on 12 November 2026, the third on 13 November at 00:35 UTC and the fourth at 01:31 UTC.
-Each was received by the intake bot within a minute.
+The first two were submitted on 12 November 2026, the third on 13 November at 00:35 UTC, the fourth at 01:31 UTC
+and the fifth at 02:36 UTC. Each was received by the intake bot within a minute.
 
 | Task | Folder and branch | Pull request | Task ID | Media ID | Status |
 |---|---|---|---|---|---|
@@ -699,6 +752,7 @@ Each was received by the intake bot within a minute.
 | File numbered pages in order | `file-pages-in-order` | https://github.com/robocurve/benchmark-tasks/pull/1829 | TK-F4UYEZ | M-5FAWZ7 | Waiting for review (checked 13 Nov) |
 | Unpack a snap-shut egg carton | `unpack-eggs-into-basket` | https://github.com/robocurve/benchmark-tasks/pull/1842 | TK-UCRX99 | M-VAHB4L | Waiting for review (13 Nov) |
 | Put a straw in each of five drinks | `put-a-straw-in-each-cup` | https://github.com/robocurve/benchmark-tasks/pull/1844 | TK-F225WD | M-K89T7K | Waiting for review (13 Nov) |
+| Shelve books by spine code | `shelve-books-by-spine-code` | https://github.com/robocurve/benchmark-tasks/pull/1848 | TK-KMW64Z | M-CF2W43 | Waiting for review (13 Nov) |
 
 The two paper tasks' folders each hold `task.py`, `sheetkit.py`, `pick_demo.py`, `README.md` and `task.json`. They
 use the same rig: a 15 cm shelf with a slick top, a sheared pile of four A6 card sheets at its near end, and trays
@@ -706,7 +760,8 @@ on the table along its right side. Both are in the category Impact on jobs, citi
 General (about 2.6 million US workers). The egg task's folder holds `task.py`, `eggkit.py`, `demo.py`,
 `test_scoring.py`, `README.md` and `task.json`, and is in the category Societal relatability. The straw task's folder
 is the same with `strawkit.py` in place of `eggkit.py`, in the category Impact on jobs (bartenders, waiters and
-counter workers, over 6 million US workers together).
+counter workers, over 6 million US workers together). The book task's folder is the same again with `bookkit.py`,
+in the category Societal relatability.
 
 ### 12.1 Sort colored sheets into trays
 
@@ -763,7 +818,33 @@ optional runs.
 
 Layout B and the let-go control were checked offline for reach only, at Felix's request to skip optional runs.
 
-### 12.5 Known weak points, accepted at submission
+### 12.5 Shelve books by spine code
+
+- Four pocket books (80 x 120 x 26 mm, 160 g) lying flat in a staggered pile on a 4.5 cm stand, each with a
+  four-letter code down its spine, and a fixed shelf beside it. Score: books in place, divided by four. A book is
+  in place when it stands on the shelf head up, spine out, still and let go, and is in alphabetical order relative
+  to every other shelved book.
+
+| Run | Score | Notes |
+|---|---|---|
+| Scripted demo, layout A | 1.0 | Success at step 1,134 (57 s); each book within 1 degree of upright |
+| Dream-1, 2,400 steps | 0.0 | The left gripper went to the pile several times; no book left it |
+
+Layout B was checked offline for reach only. Felix approved the submission knowing the overlap with pull request
+298, and asked to be told in future whenever a similar task exists.
+
+### 12.6 Known weak points, accepted at submission
+
+Book task:
+
+- Another team's pending "shelve three returned books upright and brace the row with a bookend" (pull request 298)
+  holds the book-shelving idea. Ours starts flat and requires alphabetical order; a reviewer may still call it a
+  duplicate.
+- It may be judged a variant of our own "file numbered pages in order" (ordering by reading).
+- A reviewer may see reading the codes as the hard part ("difficulty isn't robotic").
+- The codes are small in the top camera at 320 x 176; only the wrist cameras read them easily.
+- The demo video ends before the last book's final push, so its spine sticks out 1.8 cm.
+- Pocket-format books and a 4.5 cm stand were chosen to fit the level hand's reach.
 
 Straw task:
 
@@ -788,7 +869,7 @@ Paper tasks:
 - A sheared pile on a slick shelf may look contrived next to how clerks handle paper.
 - The second task may be judged a variant of the first, since the sheet handling is shared.
 
-### 12.6 If one comes back
+### 12.7 If one comes back
 
 - "Not accepted": feedback arrives on the pull request; push a revision to the same branch within 48 hours.
 - "Not accepted: final": the pull request is closed; reply within 48 hours to ask for a human review.
