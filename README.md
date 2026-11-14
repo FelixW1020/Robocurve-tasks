@@ -6,7 +6,106 @@ private team notes: keep them out of any task pull request, because review is bl
 
 Sections 1 to 10 cover the acceptance bar. Section 11 has lessons and tips from building, running and
 submitting tasks (11.10 is the egg-carton task, 11.11 the straw-dispenser task, 11.12 the book-shelving task).
-Section 12 is the status of our tasks: two submitted on 12 November and three more on 13 November.
+Section 12 is the status of our tasks (twelve submitted; see the table there). Section 0 is the handoff for an agent
+picking this work up.
+
+## 0. Handoff: picking this work up (updated 14 November 2026)
+
+For any agent continuing Felix's work in the Robocurve Benchmarking Program (team T-62; the program's final stage
+ends 22 November 2026, Anywhere on Earth). Read this section, then section 12 (status) and section 8 (checklist).
+
+### 0.1 Rules Felix has set
+
+- **Commit, push, upload media and open pull requests only when Felix asks.** Submissions are public, and repeated
+  low-quality ones risk disqualification.
+- **Ask before spending credit.** Dream-1 ($20 total) and Brev ($200 total) cannot be topped up. A full Dream-1 run
+  costs about 7 minutes of credit; the Brev L40S bills while it is up.
+- **Credentials never go in a repo, notes, chat or command output.**
+  - The team token lives in `~/.robocurve.env` on Felix's Mac. `set -a; source ~/.robocurve.env; set +a` only to run
+    `tools/upload_media.py`.
+  - The Dream API key lives on the Brev instance in `~/.dreamlabs/credentials`. Felix saves it there himself with
+    `read -s`; on a new instance ask him to do it again.
+- **Blind review:** task text, screenshots and videos must not identify the team, and a task must never mention our
+  other tasks.
+- **Working style Felix asked for:**
+  - before building, say if any similar task is on the board, or if one of ours is close;
+  - decide design details yourself rather than offering menus;
+  - once a demo scores 1.0, stop polishing;
+  - say the plan before any long research.
+
+### 0.2 Where everything is
+
+| What | Where |
+|---|---|
+| Fork of `robocurve/benchmark-tasks` | `FelixW1020/benchmark-tasks`, cloned at `~/benchmark-tasks` (`origin` = fork, `upstream` = Robocurve) |
+| Each task's code | `tasks/<name>/` on the branch of the same name, pushed to the fork; the pull request reads from it |
+| Extra checkouts | `git worktree list`: `~/wt-dough` (mix-a-bowl-of-dough), `~/wt-syr` (remove-syringe-needles) |
+| These notes | `~/benchmark-tasks/notes/README.md` (git-excluded, private), mirrored to `FelixW1020/Robocurve-tasks` |
+| Accepted-task catalogue | `~/benchmark-tasks/notes/accepted-tasks.md` |
+| Board snapshot (13 Nov) | `~/benchmark-tasks/notes/board/` (`prs.json`, `reviews.txt`, `grep.py`) |
+| Videos, screenshots, result files | `~/benchmark-tasks/notes/submission/<task>/` (revisions in `rev1/`, `rev2/`) |
+| Instance script backup | `~/benchmark-tasks/notes/runs/instance-backup-2026-11-13/backup.tgz` |
+| Memory (Claude Code) | `~/.claude/projects/-Users-felixwang1020/memory/` |
+
+### 0.3 The GPU instance
+
+- Brev instance `yam-eval-launchable-5a3064` (L40S), from the program's launchable `env-3LByDjf93lt4rpb6IrwWORhoYPy`.
+  `brev ls` shows whether it is up. `ssh yam-eval-launchable-5a3064` works directly. Stop it when idle; deleting it
+  loses the Dream key and the scripts.
+- On the instance:
+  - each task is copied to `~/<task-name>/`; sync from the Mac with
+    `rsync -a ~/benchmark-tasks/tasks/<task>/ yam-eval-launchable-5a3064:~/<task>/`;
+  - outputs go to `~/syr`, `~/peg`, `~/bot`, `~/orn`;
+  - the environment comes from `source /data/IsaacLab-Arena/yam.env`.
+- Run scripts on the instance:
+  - `~/syr-run.sh <out> <A|B> <mode>` and `~/peg-run.sh <out> <A|B> <mode>` run a task's `demo.py` and print its
+    summary;
+  - `~/syr-dream.sh <out> <steps>` and `~/bot-dream.sh` run Dream-1 and write the videos.
+- Dream-1 command, for any task:
+
+      source /data/IsaacLab-Arena/yam.env; set -a; source ~/.dreamlabs/credentials; set +a; cd ~/<task>
+      inspect-robots run --embodiment yam_arena --policy dream -E task=task.py -E object_jitter=0 -E control_hz=20 \
+        -E cam_width=320 -E cam_height=176 --instruction "<exact instruction>" --scorer task_score \
+        --max-steps <run limit> --log-dir ~/x/dream --no-live-log --store-frames
+      inspect-robots video ~/x/dream/adhoc_*.json --out ~/x/dream/video
+
+- Pitfalls that cost us hours:
+  - Run one simulation at a time: four at once all stalled at start-up.
+  - Start long runs with `nohup <script> > log 2>&1 < /dev/null & disown`. A run started with `&` inside a plain
+    `ssh` command dies when the session closes.
+  - `pgrep -f` matches its own command line, so a wait loop can wait for ever. Anchor the pattern
+    (`pgrep -f "^python demo.py"`).
+  - Board field limits: title at most 120 characters, fidelity 500, context 1,000, scores 300.
+
+### 0.4 What to do next
+
+1. **Watch the open pull requests.** For each of #1858, #1861, #1933, #1944, #1959, #1971 and #1973:
+   `gh pr view <n> --repo robocurve/benchmark-tasks --comments`.
+   - **"Not accepted":** the idea is held for 48 hours. Read the feedback, fix it, rerun the demo (and Dream-1 if the
+     scene changed), then, with Felix's go-ahead, upload media and push to the same branch. The bot confirms with
+     "Received as TK-... (a revision of ...)". Section 12.6f has what the 14 November revisions needed.
+   - **"Not accepted: final":** the pull request is closed. A reply within 48 hours can ask for a human review.
+     Only ask if there is a real argument, as on #1844.
+   - **Accepted:** merged; nothing to do.
+2. **New ideas:** check every idea on the board first.
+   - Run `gh pr list --repo robocurve/benchmark-tasks --state all --search "\"<kw>\" in:title"` with several
+     phrasings, and grep `notes/accepted-tasks.md` and `notes/board/reviews.txt`.
+   - Reviewers also cite outside benchmarks (dexhand, RoboCasa, RoboDojo, BEHAVIOR-1K, RoboTwin, VLABench).
+3. **The idea screen of 14 November.**
+   - **Taken or rejected:**
+     - locks and keys of every kind (about 20 tasks, almost all rejected as egregious simplification or not robotic);
+     - boiling water and thermometers (7 tasks, all rejected);
+     - batteries (dexhand "Remote Battery Swap", a pending flashlight task, an accepted 18650 pack);
+     - circlips (#1561), toggle bolts (#1854), cotter pins (#994), pop rivets (#1468), bar clamps (#771);
+     - cam-lock furniture (#1520), pedal bins (#1391), toilet rolls (accepted #1847), caulking guns (#1454);
+     - hacksaw blades, utility knives, hose clamps, hose reels, filters, U-locks;
+     - set screws (#2017 pending).
+   - **Still clear:** "fit a bit into a cordless drill's keyless chuck, centred, holding the drill so it doesn't roll".
+     - Why it's promising: a real threaded-sleeve, three-jaw mechanism; it needs two arms by physics; it fits the
+       Impact on jobs category.
+     - Its risk: reviewers may call it a variant of our syringe task (hold one part, twist another).
+     - Felix had not decided on it at handoff. The least crowded remaining area is tasks where timing or a moving
+       target is the hard part.
 
 ## Sources
 
@@ -741,18 +840,54 @@ on the spine, stacked randomly, sorted alphabetically onto a shelf".
 | Stand raised to 4.5 cm | 1.0, success at step 1,134 (57 s) |
 | Dream-1, 2,400 steps | 0.0: a gripper went to the top of the pile several times; no book left it (6 minutes) |
 
+### 11.13 Sixth task: flattening a carton
+
+Built on 13 November in about an hour and a half: knock an empty, open-ended carton lying on its side down flat.
+
+- **Kept clear of flaps on purpose.** The accepted pilot "Fold carton flaps closed" holds flap handling, and 885 and 1477
+  were closed as its duplicates. Every flap starts open, folded out in line with its panel.
+- **`cartonkit.py`:** four rigid panels on crease hinges in a closed loop. The bottom panel is the articulation's root,
+  three creases are articulation joints with springs, and the fourth is a joint with `excludeFromArticulation`.
+  Two traps: the articulation root is placed at the root body's centre, so build every panel relative to that centre;
+  and the joints need a USD `DriveAPI` applied, or the actuator's stiffness reads correctly but does nothing (the box
+  folded flat by itself in 0.4 s).
+- **The two-hand premise failed.** Every point of the bottom panel lies under the top panel, so a straight-down pinning
+  hand collides at once, and a hand leaning in from the end was struck by the top panel's flap at about 25 degrees.
+  The leaning press also shoved the box sideways. A level one-hand push slides the box (0.0), but one hand pressing on
+  the top edge 70 degrees below level folds it without sliding (sideways/downward 0.36 < friction 0.45). The task was
+  finished as a one-arm "force direction and finish the fold" task at Felix's call, knowing it is thin.
+- **A straight-down hand's housing reaches 5 cm ahead of the fingers** along the closing axis. Tilting the hand 40
+  degrees forward let its body trail behind the push.
+
+| Run | Result |
+|---|---|
+| First load | Placed 10 cm off; panels started out of line with their hinges; folded by itself |
+| Root placed at panel centre | Still folded by itself: crease springs not acting (no `DriveAPI`) |
+| Drives added, still arms | Stands square |
+| Two-hand, pin and level push (five variants) | Box slid at 23 to 33 degrees; 0 |
+| One hand, level push, crease 0.06 | Flat; 1.0 (no two-hand need) |
+| One hand, level push, crease 0.12 | Slid 10 cm, sprang back; 0.0 (control) |
+| One hand, press on the top edge 70 degrees below level | 1.0 at step 213, layouts A and B |
+| Dream-1, 1,200 steps | 0.0: grippers went to the box's ends; never pressed |
+
 ## 12. Status of our tasks
 
-The first two were submitted on 12 November 2026, the third on 13 November at 00:35 UTC, the fourth at 01:31 UTC
-and the fifth at 02:36 UTC. Each was received by the intake bot within a minute.
+Checked 14 November 2026, 19:30 UTC. Twelve tasks submitted from 12 to 13 November; three revised on 14 November.
 
-| Task | Folder and branch | Pull request | Task ID | Media ID | Status |
+| Task | Folder and branch | Pull request | Current task ID | Media ID | Status |
 |---|---|---|---|---|---|
-| Sort colored sheets into trays | `sort-papers-by-color` | https://github.com/robocurve/benchmark-tasks/pull/1826 | TK-VP3DM4 | M-4ZJ6W8 | Waiting for review (checked 13 Nov) |
-| File numbered pages in order | `file-pages-in-order` | https://github.com/robocurve/benchmark-tasks/pull/1829 | TK-F4UYEZ | M-5FAWZ7 | Waiting for review (checked 13 Nov) |
-| Unpack a snap-shut egg carton | `unpack-eggs-into-basket` | https://github.com/robocurve/benchmark-tasks/pull/1842 | TK-UCRX99 | M-VAHB4L | Waiting for review (13 Nov) |
-| Put a straw in each of five drinks | `put-a-straw-in-each-cup` | https://github.com/robocurve/benchmark-tasks/pull/1844 | TK-F225WD | M-K89T7K | Waiting for review (13 Nov) |
-| Shelve books by spine code | `shelve-books-by-spine-code` | https://github.com/robocurve/benchmark-tasks/pull/1848 | TK-KMW64Z | M-CF2W43 | Waiting for review (13 Nov) |
+| Sort colored sheets into trays | `sort-papers-by-color` | https://github.com/robocurve/benchmark-tasks/pull/1826 | TK-VP3DM4 | M-4ZJ6W8 | Not accepted: final (14 Nov): paper not realistic |
+| File numbered pages in order | `file-pages-in-order` | https://github.com/robocurve/benchmark-tasks/pull/1829 | TK-F4UYEZ | M-5FAWZ7 | Not accepted: final (13 Nov): variant; not robotic |
+| Unpack a snap-shut egg carton | `unpack-eggs-into-basket` | https://github.com/robocurve/benchmark-tasks/pull/1842 | TK-UCRX99 | M-VAHB4L | Not accepted: final (14 Nov): overlaps a RoboDojo task |
+| Put a straw in each of five drinks | `put-a-straw-in-each-cup` | https://github.com/robocurve/benchmark-tasks/pull/1844 | TK-F225WD | M-K89T7K | Not accepted: final (13 Nov): RoboCasa deliver straw; human review requested 14 Nov, no answer yet |
+| Shelve books by spine code | `shelve-books-by-spine-code` | https://github.com/robocurve/benchmark-tasks/pull/1848 | TK-KMW64Z | M-CF2W43 | Not accepted: final (13 Nov). Not appealed |
+| Flatten an open-ended carton | `flatten-a-carton` | https://github.com/robocurve/benchmark-tasks/pull/1858 | TK-UHU6H7 | M-U6UJCF | Waiting for review |
+| Take capped needles off syringes | `remove-syringe-needles` | https://github.com/robocurve/benchmark-tasks/pull/1861 | TK-FWUSLL (third version) | M-8FRDWT | Revision 2 submitted 14 Nov, waiting for review |
+| Mix a bowl of dough with a spoon | `mix-a-bowl-of-dough` | https://github.com/robocurve/benchmark-tasks/pull/1933 | TK-SKZK58 (revision) | M-Q7Y83N | Revision submitted 14 Nov, waiting for review |
+| Load a game disc into a console | `load-a-game-disc` | https://github.com/robocurve/benchmark-tasks/pull/1944 | TK-4TNZXT | M-9BSE4V | Waiting for review |
+| Clip a photo's corner to a wire with a peg | `peg-a-photo-on-a-line` | https://github.com/robocurve/benchmark-tasks/pull/1959 | TK-KAFGTJ (revision) | M-2J8ZCD | Revision submitted 14 Nov, waiting for review |
+| Hang ornaments on a stand | `hang-ornaments-on-a-stand` | https://github.com/robocurve/benchmark-tasks/pull/1971 | TK-YTP2SE | M-4FNRHK | Waiting for review |
+| Close a swing-top bottle | `close-a-swing-top-bottle` | https://github.com/robocurve/benchmark-tasks/pull/1973 | TK-FFD5AU | M-YLFZU6 | Waiting for review |
 
 The two paper tasks' folders each hold `task.py`, `sheetkit.py`, `pick_demo.py`, `README.md` and `task.json`. They
 use the same rig: a 15 cm shelf with a slick top, a sheared pile of four A6 card sheets at its near end, and trays
@@ -869,6 +1004,71 @@ Paper tasks:
 - A sheared pile on a slick shelf may look contrived next to how clerks handle paper.
 - The second task may be judged a variant of the first, since the sheet handling is shared.
 
+### 12.6b Dough task: what to know
+
+Submitted on Felix's call with known weak points kept out of the write-up: one layout only (layout B's spoon fell out
+of its clip), no one-hand control showing the bowl moves unheld, dough as 200 rigid beads with a mixing rule. The demo
+grab is fragile: small changes to the spoon or its start pose made it land on the grip's edge and drop the spoon, so
+the submitted configuration is exactly the one that scored 1.0. A gripper's pinch is a free pivot about the line
+between the pads; a flat-faced built-up grip block (24 x 30 mm) made the spoon rigid enough to stir. The first Dream-1
+run exposed a loophole (credit for flour churned beside a resting spoon); the rule now needs the spoon's head moving.
+
+### 12.6c Disc task: what worked
+
+Demo 1.0 on layouts A and B (steps 475, 476); no-press control 0.0; Dream-1 0.0 (arms stayed home). The case is an
+articulation with a sprung hub button and three teeth on radial slides that the task file moves; the console's drive
+is a scripted pull-in once the disc is 7 cm in, upright and centred. Lessons: a closed-finger press needs a button
+wider than the fingertip seam (12 mm) and standing clear of what surrounds it (7 mm); a level pinch on a 1.2 mm disc
+needs 18 mm of overlap or the disc swivels and falls at the wrist turn; a bare 4 mm slot catches a disc 1.4 degrees
+off square, a flared mouth (12 to 5 mm over 8 mm) fixes it. Dream-1 logged many "Dream: expired; asking again"
+retries but finished normally.
+
+### 12.6d Needle task: first review and revision
+
+Sent back on 13 November: "the demo releases each detached needle onto an invisible 2.5 cm rail, so its unsupported
+real-world state is not demonstrated". Revision: once drawn 1 cm clear of the collar, a separate loose capped needle
+is written to the needle's pose and the jointed one is hidden in the barrel; the demo drops each into a sharps tray,
+and a needle scores 1 only lying capped in the tray. Lessons: writing a joint's position (or limits) shifts the
+articulation's root to conserve its centre of mass (the 7.2 g syringe moved 1.2 cm when its 1.8 g needle moved
+4.5 cm), so rewrite the root pose for about 10 steps afterwards; a round capsule cap rolls in a tray, solid ribs stop
+it. Demo 1.0 on A and B (steps 1,177 and 1,179), Dream-1 0.0, 9 tests.
+
+### 12.6e Peg task and first final rejections
+
+Peg task (#1959): one hand only. Two-hand versions (one hand steadying the photo or a card banner while the other
+clips) failed in about 20 runs: on a small item the arms' upper links collide at under about 10 cm, and a hand can
+grip only the few millimetres of a card above the line (its front finger cannot go below the cord), so an end-held
+banner turns in the fingers and falls. What made the peg work: soft rubber grips on the handles, squeezing to a 5 mm
+finger gap (fully closed pops the peg out), a measured offset for where a squeezed peg sits in the fingers, and a
+1.2 mm wire so the V-shaped jaws have room.
+
+Reviewers cite benchmarks we had not checked: RoboCasa "deliver straw" (#1844) and VLABench "book_rearrange" (#1848).
+Before building, search RoboCasa, VLABench, BEHAVIOR-1K and RoboTwin task lists for the core action, not just the board.
+
+### 12.6f Revisions of 14 November
+
+All three sent-back tasks were revised and resubmitted on 14 November: dough #1933 (TK-SKZK58), peg #1959
+(TK-KAFGTJ, media M-2J8ZCD) and needles #1861 (third version, media M-8FRDWT). Final rejections on 14 November:
+#1826 (paper not realistic), #1842 (overlaps RoboDojo), #1844 (human review requested).
+
+- **Dough:** the real-world score must weigh what was achieved, never 240 g minus what is left. Now: lift the dough
+  out, break lumps under 1 cm, sieve, weigh D; mixed-in flour = D - 140 g of liquid.
+- **Peg:** "taken" must mean off the rim, not moved 2 cm; full credit must check that the wire and the photo are both
+  between the jaws (peg-frame geometry plus a spring angle between 0.6 and 4 degrees). The stricter check showed
+  layout B's old 1.0 was a peg closed at the photo's very edge. B was never made reliable (a 0.3 mm photo on a 1.2 mm
+  wire is too sensitive) and was dropped. In the simulator a peg on the bare wire slips off.
+- **Needles:** reviewers read the code. Pinning a root pose for 10 steps counts as assistance. Instead, scale the
+  hidden jointed parts' mass by 0.01 with `asset.set_masses_index` / `set_inertias_index` just before the swap
+  (this Isaac Lab returns warp arrays; use `_t(asset.data.body_mass)`); the syringe then moved 0.0 mm. An open tray is
+  not a sharps container: a lidded container must be low (3.9 cm) or the level gripper's body hits it.
+- **Releasing a small part from a level grip:** a hard pinch (2 mm on an 8 mm cap) sinks the pads in, and the part
+  sticks to a pad and rides away with it. Pinch to about 5 mm. With the fingers one above the other, the part just
+  rests on the lower finger when it opens; turn the wrist so the fingers are side by side before letting go.
+- **Open the fingers only partly during a regrip** (14 mm round an 8 mm cap), or a part already freed slides off.
+- **Queueing runs over SSH:** a `pgrep -f` wait loop matches its own command line and waits for ever; anchor the
+  pattern (`"^python demo.py"`) and start chains with `nohup ... & disown`. A run started with `&` inside a plain
+  `ssh` command dies when the session closes. Four simulator runs at once on one L40S all stalled at start-up.
+
 ### 12.7 If one comes back
 
 - "Not accepted": feedback arrives on the pull request; push a revision to the same branch within 48 hours.
@@ -877,3 +1077,45 @@ Paper tasks:
 - Read a decision with `gh pr view <number> --repo robocurve/benchmark-tasks --comments`.
 
 The videos, screenshots and result files are kept locally in `~/benchmark-tasks/notes/submission/`.
+
+## 13. Idea research, 13 November
+
+Felix asked for research into ideas nobody has covered, after five of his ideas in a row matched existing tasks
+(3D-printer print removal, shape sorter, measuring detergent, inflating a ball, binder clip; later gift wrapping and
+shoes in a shoebox).
+
+**How to check an idea in seconds.** `notes/board/` holds a snapshot of the whole board taken on 13 November:
+`prs.json` (all 1,850 pull requests with a status: A accepted, P pending, R sent back and held, F rejected for good,
+W withdrawn), `reviews.txt` (all 1,676 review comments) and `grep.py`.
+
+```bash
+python3 ~/benchmark-tasks/notes/board/grep.py 'wiper|windscreen' 'hex key|grub|set screw'    # titles, by status
+grep -i -o '.\{80\}shoe box.\{120\}' ~/benchmark-tasks/notes/board/reviews.txt                # what reviewers said
+gh pr list --repo robocurve/benchmark-tasks --state all --limit 2500 --json number,title,state,labels,createdAt,closedAt   # refresh
+```
+
+**What the board looks like.** 93 accepted, 258 pending, 94 held for revision, 1,273 rejected for good. Almost every
+everyday mechanism is taken: clips, clamps, latches, pumps, tongs, staplers, stamps, sharpeners, can and bottle
+openers, toasters, batteries, plugs, drives, fasteners with every common tool, pouring, scooping, weighing, sweeping.
+
+**Reviewers also check outside benchmarks,** far more than the six the checklist names. Cited so far: BEHAVIOR-1K (17
+tasks), dexhand (10, including Ram Module Install, Remote Battery Swap, Usb Plug Insert, Binder Page Load, Sweep
+Dustpan, Bicycle Pump Stroke, Grinder Crank), RoboCasa (10), RoboDojo (7), DataCenterBench (4), RoboTwin 2 (4),
+ambench, roboarc, abc-sim, dexjoco (Fold Glasses, Hammer Nail), labutopia, autobio, kinder, LIBERO. We cannot see
+their full catalogue, so "no match on the board" is not proof an idea is new.
+
+**Candidates with no match in titles or reviews (13 November):**
+
+| Idea | Nearest neighbours | Category | Main risk |
+|---|---|---|---|
+| Fix a wheel hub on a motor's D-shaft: turn the set screw onto the flat, tighten with a hex key | No hex-key or set-screw task; other fastening tools pending (890, 1570, 1501) | AI timelines | Could be read as ordinary fastening; fiddly to build |
+| Put slip-on shoes on a toddler training doll, steadying its limp leg | Accepted 1318 (hold doll's legs to measure), pending 861 (car seat) | Jobs (childcare, dressing) | Doll must be faithful; 353 (glasses on a head) was rejected for low fidelity |
+| Flatten an empty carton for recycling | Accepted pilot "Fold carton flaps closed"; 885 and 1477 rejected as its duplicates | Societal | Same carton family; hinged-panel carton is the riskiest build |
+| Take a security tag off a bottle with a magnetic detacher | None | Unclear | O*NET's cashier tasks do not mention security tags |
+
+**Ruled out (already taken, held or rejected):** flipping food with a turner (1332, 1435, 1452), memory module
+(dexhand), remote batteries (dexhand), light bulb (695), ring binder (826), sweeping into a dustpan (145), scooping
+(666), wiper blade (1335: needs a full-size car), tripod (619), carabiner (591), enabling switch (402, 471), hot-swap
+drive (146, 807), pulse oximeter (1837, 1846), spring-button telescoping pole (same ability as accepted push-fit
+release), rubber band (O-ring 1576 pending), clip-top jar (too close to our egg carton), gift wrapping (paper cannot
+be simulated), shoes in a shoebox (a standard RoboTwin task).
