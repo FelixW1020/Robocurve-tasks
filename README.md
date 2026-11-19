@@ -4,6 +4,9 @@ Working notes on the quality bar for `robocurve/benchmark-tasks`, and on what we
 task. Snapshot: 12 November 2026. Read this before choosing, designing or submitting a task. These are
 private team notes: keep them out of any task pull request, because review is blind.
 
+**Updated 19 November 2026:** section 3.6 analyses all 2,824 pull requests and the 278 accepted tasks, and
+section 6.1 says what changed. Where they disagree with the older numbers below, they are the current picture.
+
 Sections 1 to 10 cover the acceptance bar. Section 11 has lessons and tips from building, running and
 submitting tasks (11.10 is the egg-carton task, 11.11 the straw-dispenser task, 11.12 the book-shelving task).
 Section 12 is the status of our tasks (twelve submitted; see the table there). Section 0 is the handoff for an agent
@@ -140,6 +143,9 @@ Board counters on 12 November: 1,801 submissions (132 of them revisions), 1,665 
   rest mainly on a judgment with simple manipulation (`balance-centrifuge`, `pin-fit`). Reviews from
   9 November on reject that pattern as "Difficulty isn't robotic". Calibrate to the recent reviews.
 
+**Update, 19 November (section 3.6):** 2,824 pull requests, 279 accepted (10%). On a first review 6% are
+accepted, 26% sent back and 68% closed for good. 42% of accepted tasks got in on a second to fifth version.
+
 ## 2. Two kinds of "no"
 
 | | Not accepted: final | Not accepted (sent back) |
@@ -157,6 +163,9 @@ Which criteria the reviews cite as "not met":
 | Scoring | 24% | 51% |
 | Clarity and reproducibility | 12% | 28% |
 | Feasibility | 9% | 7% |
+
+**Update, 19 November:** "the idea is fine" overstates what a sent-back review means. Of second reviews after a
+sent-back first, 15% accept, 45% send back again and 41% close the task for good, sometimes on importance.
 
 The idea and its realism decide a final rejection. Scoring and documentation faults are recoverable but
 cost a review cycle. Reviews are posted in a fixed format with an offer of human review on request, which
@@ -240,6 +249,80 @@ of manipulation that is itself demanding.
 A wrong category on an otherwise good task is usually sent back with "change the category". Upstream renamed
 `Societal relevance` to `Societal relatability` after this fork was made; use the name in the current
 upstream `AGENTS.md`.
+
+### 3.6 What the whole record says (analysis of 19 November, 04:20 UTC)
+
+Data: all 2,824 pull requests with their review comments (GitHub GraphQL, `tools/research/an1.py` to
+`an4.py` in this repository), the 278 accepted `task.json` files in upstream main, and category counts from the board. All comments
+are posted by one bot account, so nothing can be said about individual reviewers.
+
+**Base rates**
+
+- 279 accepted (10% of pull requests), 1,916 closed for good, 302 sent back as the last word, 146 waiting.
+- First review: 6% accepted, 26% sent back, 68% closed for good.
+- 42% of accepted tasks got in on a second to fifth version (73 on the second, 27 on the third, 16 later).
+- A sent-back task is not safe. Second review after a sent-back first: 15% accepted, 45% sent back again, 41%
+  closed for good. Of sent-back tasks resolved so far, about a third ended accepted. "Sent back" therefore does not
+  prove importance has passed (our salad spinner was closed on its fourth version as "not sufficiently relatable").
+- An appeal has reversed a final closure 6 times in 1,699.
+- Hours from receipt to decision: median 43 overall, 26 in the last 36 hours (ours on 19 Nov came in about 3).
+
+**Why tasks are closed now (finals in the last 60 hours, n = 362; a review can name several)**
+
+| Reason named | Last 60 h | All finals |
+|---|---|---|
+| Not regular, core work of 500,000 people; occasional or specialist | 33% | 19% |
+| Ability already covered; duplicate; variant | 27% | 24% |
+| Not relatable; relevance unclear | 21% | 14% |
+| Difficulty is perception, reading, knowledge or planning | 16% | 20% |
+| Physically too simple | 11% | 3% |
+| Simplified, stand-ins, labels on blocks | 11% | 29% |
+| Miniature or scaled | 3% | 16% |
+
+Teams have learned the early lessons (simplification, scale). What closes tasks now is importance: not core work,
+not relatable, or an ability the board already has.
+
+**Abilities reviewers have called "already covered"** (their words, from 36 reviews): holding one part while
+turning another (a key, a detented ring, a pump head, a chuck, a timer); pressing a part into a snap-fit or detent;
+push-fitting; straight plug insertion; screwing and tightening a fitting; clipping on; hanging a part; lifting a
+hinged part until its spring latch catches; closing a valve by turning a handwheel.
+
+**What was accepted from 18 November on (72 tasks)**: Societal relatability is the largest group. The tasks are
+distinct physical actions on things anyone recognises: strike a match and light a candle, seal a zip-top bag along
+its track, wrap a watermelon half in cling film, drain a pan keeping the dumplings in, saw a mitre, lever a paint
+lid off, uncork a bottle, take a twist out of a seatbelt, rethread a drawstring, free lining caught in a zip, scratch
+a gift card's coating, change a vacuum's dust bag, open a folded wheelchair, aim a desk lamp's beam, rock a pram.
+
+**Accepted share by subject (accepted / (accepted + closed), from titles)**: soft things such as cloth, bags, film
+and zips 32%; a hand tool acting on something 30%; screws and nuts 30%; food and granular 29%; liquids 28%; plugs
+and inserts 25%; lids, latches and clips 24%; measuring 21%; sorting, stacking and placing 20%; buttons and
+switches 20%. By the title's first verb: lock, snap, refit, load, fit 35 to 55%; set 3%, pack 6%, seat 8%, press
+9%; find, mark and run 0%.
+
+**Accepted share by category (accepted / (accepted + closed))**: overall Societal 19%, AI timelines 15%, Impact on
+jobs 12%, Safety 8%, Other 8%. Last 72 hours: Societal 26%, Impact on jobs 19%, AI timelines 29% (28 decisions),
+Safety 38% (21 decisions).
+
+**Profile of the 278 accepted**: Dream-1 scored 0.0 on 275; 59% carry the keyword "bimanual" (72% in Safety);
+median run limit 2,400 steps (1,400 in Societal); median instruction 25 words.
+
+**Teams**: 143 accounts have opened pull requests. Among the 58 with ten or more decided tasks the median
+acceptance is 9%. The top accounts have 14 to 23 accepted at 21 to 36%, from 66 to 129 pull requests, and a third to
+two thirds of their acceptances came after a revision. Our own account with the most decided tasks stands at 9 accepted of 20
+(45%).
+
+**What a good task is, on this evidence**
+
+1. One physical action the board does not have yet. Name its verb; if the verb is insert, press, push-fit, clip,
+   hang, place or hold-and-turn, it will be called covered.
+2. Recognisable in a short clip as an everyday scene, or shown from a source to be regular, core work.
+3. The difficulty is in the hands (contact, compliance, timing, a tool on a workpiece), not in knowing a rule or
+   judging by eye.
+4. The real thing at real size, with the real physical effect simulated. Recent acceptances lean on cloth, film,
+   liquid and food, which our rigid-and-cord kits do not model: that is our main capability gap.
+5. For Safety, the hazard has to be visible in the scene (the pencil review asked for a patient and a powered
+   generator).
+6. Expect a revision and answer it inside 48 hours; expect that a revision can still be closed.
 
 ## 4. Fixable faults reviewers catch
 
@@ -386,6 +469,31 @@ My reading, with examples from the accepted set.
 7. **Sourced realism.** Dimensions and procedure come from a named product, service manual or standard
    (Spicer driveshaft manual, Dell and HPE server guides, LANL weld procedure, OSHA, ISO 13851, AAMI ST79,
    catalogue rack sizes), and the fidelity note says plainly what was assumed.
+
+### 6.1 What changed by 19 November
+
+The list above was written from the first 91 accepted tasks. Reviews of 18 and 19 November show that three of its
+points no longer carry a task on their own (details and numbers in section 3.6):
+
+- **Point 1, a mechanism that forces a skill.** Snap-fits, detents, push-fits, bayonets and plug insertion are now
+  called "already covered". A new mechanism has to force an action the board does not have yet.
+- **Point 2, one hand holds while the other acts.** "Holding one part while turning another" is named as covered in
+  several closures, including our kitchen timer.
+- **Point 3, a precondition the instruction leaves unsaid.** Outside Safety and alignment this is read as knowledge,
+  not robotic difficulty ("knowing to wind to 55 first is not a distinct robotic difficulty"). Inside Safety the
+  hazard has to be visible in the scene.
+
+What carries a task now:
+
+1. One physical action the board does not have yet. Name its verb: strike, seal along a track, wrap, drain, saw,
+   lever, uncork, untwist, rethread, scratch, aim. If the verb is insert, press, push-fit, clip, hang, place or
+   hold-and-turn, expect "already covered".
+2. A scene that is recognisable in a short clip, or work shown from a source to be regular and core.
+3. Difficulty in the hands (contact, compliance, timing, a tool on a workpiece), not in knowing a rule or judging by
+   eye.
+4. The real thing at real size with its real physical effect. Recent acceptances lean on cloth, film, liquid and
+   food.
+5. A revision answered inside 48 hours, in the knowledge that a revision can still be closed.
 
 ## 7. Writing the submission
 
