@@ -1,0 +1,10 @@
+{"ball": "ball_1", "drop_m": 0.15, "start_z": 0.1496, "min_z_mm": -0.44, "apex_m": 0.0827, "predicted_m": 0.0833, "error_pct": -0.6, "t_apex_s": 0.3, "bouncing_until_s": 0.95, "end_z_mm": -0.0, "drift_mm": 0.0}
+{"ball": "ball_2", "drop_m": 0.15, "start_z": 0.1496, "min_z_mm": -0.44, "apex_m": 0.0529, "predicted_m": 0.0533, "error_pct": -0.7, "t_apex_s": 0.275, "bouncing_until_s": 0.57, "end_z_mm": -0.0, "drift_mm": 0.0}
+{"ball": "ball_1", "drop_m": 0.25, "start_z": 0.2496, "min_z_mm": -3.07, "apex_m": 0.1386, "predicted_m": 0.1388, "error_pct": -0.1, "t_apex_s": 0.392, "bouncing_until_s": 1.32, "end_z_mm": -0.0, "drift_mm": 0.0}
+{"ball": "ball_2", "drop_m": 0.25, "start_z": 0.2496, "min_z_mm": -0.0, "apex_m": 0.0888, "predicted_m": 0.0888, "error_pct": 0.0, "t_apex_s": 0.358, "bouncing_until_s": 0.74, "end_z_mm": -0.0, "drift_mm": 0.0}
+{"ball": "ball_1", "drop_m": 0.35, "start_z": 0.3496, "min_z_mm": -1.04, "apex_m": 0.194, "predicted_m": 0.1943, "error_pct": -0.2, "t_apex_s": 0.458, "bouncing_until_s": 1.47, "end_z_mm": -0.0, "drift_mm": 0.0}
+{"ball": "ball_2", "drop_m": 0.35, "start_z": 0.3496, "min_z_mm": -0.0, "apex_m": 0.1242, "predicted_m": 0.1243, "error_pct": -0.1, "t_apex_s": 0.425, "bouncing_until_s": 0.94, "end_z_mm": -0.0, "drift_mm": 0.0}
+{"ball": "ball_1", "drop_m": 0.35, "start_z": 0.3496, "min_z_mm": -1.04, "apex_m": 0.194, "predicted_m": 0.1943, "error_pct": -0.2, "t_apex_s": 0.458, "bouncing_until_s": 1.47, "end_z_mm": -0.0, "drift_mm": 0.0}
+{"ball": "ball_2", "drop_m": 0.35, "start_z": 0.3496, "min_z_mm": -0.0, "apex_m": 0.1242, "predicted_m": 0.1243, "error_pct": -0.1, "t_apex_s": 0.425, "bouncing_until_s": 0.94, "end_z_mm": -0.0, "drift_mm": 0.0}
+{"ball": "ball_1", "drop_m": 0.45, "start_z": 0.4496, "min_z_mm": -3.12, "apex_m": 0.2482, "predicted_m": 0.2498, "error_pct": -0.6, "t_apex_s": 0.525, "bouncing_until_s": 1.77, "end_z_mm": -0.0, "drift_mm": 0.0}
+{"ball": "ball_2", "drop_m": 0.45, "start_z": 0.4496, "min_z_mm": -2.49, "apex_m": 0.1584, "predicted_m": 0.1599, "error_pct": -0.9, "t_apex_s": 0.483, "bouncing_until_s": 1.07, "end_z_mm": -0.0, "drift_mm": 0.0}

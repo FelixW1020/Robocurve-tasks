@@ -1,0 +1,207 @@
+# Send a prescription vial by hospital pneumatic tube
+
+A hospital pharmacy's counter. On the wall behind it hangs a pneumatic tube station of the bottom-loading kind: the
+lower end of its send tube, with an entry collar, is 30 cm above the counter. The station has been given its
+destination and is waiting for a carrier. On the counter stand an empty carrier with its swivel lid swung open, and a
+filled, capped prescription vial.
+
+The robot has to put the vial in the carrier, swing the lid shut until its catch holds, and push the carrier up into
+the send tube until the station takes it, then let go.
+
+The table stands in for the counter. Everything is at full size.
+
+## Why it takes two hands, and what makes it hard
+
+- **The carrier has to be held while its lid is shut.** It weighs about 290 g and stands on an end 8.6 cm across.
+  The lid's catch is a snap that has to be pushed past, 22 cm above the counter. A carrier standing free rocks under
+  that push and the lid springs back open (control run below).
+- **The lid swings, it does not press down.** A swivel lid turns in its own plane about a pin beside the mouth. It
+  has to be pushed round the pin, first sideways and then away from the robot, with the pushing finger staying on
+  its rim; a straight push jams it against the pin.
+- **The carrier is nearly as wide as a gripper opens.** Its body is 8.6 cm across between its two sealing rings and
+  the grippers open to 9.4 cm, so a hand goes round it with 4 mm to spare on each side, between the rings.
+- **The send tube is only slightly wider than the carrier.** The rings are 10.4 cm across and the tube's bore is
+  10.5 cm. The entry collar widens to 13.2 cm, which is all the room there is for the arm's sag and for a carrier
+  that hangs a little crooked in the hand.
+- **Order matters.** A carrier that goes into the tube with its lid not secured voids the trial, whatever happens
+  afterwards.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `task.py` | The layout, the instruction, the record kept every control step, the scoring rule. |
+| `tubekit.py` | The carrier, its lid and catch, the vial, the station's send tube and cabinet: shapes, sizes, the two rules. |
+| `demo.py` | A scripted demo that reaches full score, and seven control runs. |
+| `test_scoring.py` | {NTESTS} checks of the shapes, the catch, the station's rule and the scoring rule; no simulator needed. |
+| `task.json` | The task's description for the board. |
+
+## Running and scoring a trial
+
+```bash
+# a policy (Dream-1 here), {LIMIT} steps at 20 Hz; the score is printed at the end and written to the log
+inspect-robots run --embodiment yam_arena --policy dream -E task=task.py -E object_jitter=0 -E control_hz=20 \
+  -E cam_width=320 -E cam_height=176 --scorer task_score --max-steps {LIMIT_RAW} \
+  --instruction "Send this prescription vial to the ward by tube: put it in the carrier, swing the carrier's lid shut until it catches, then push the carrier up into the station's send tube until the station takes it, and let go."
+
+python demo.py task.py out_dir                 # the scripted demo: videos, setup.png, result.json
+TUBE_LOT=B python demo.py task.py out_dir      # the second layout
+python -m pytest -q test_scoring.py            # the offline checks
+```
+
+- `object_jitter=0` is required: the station is fixed and the layouts are exact.
+- There are no seeds. `TUBE_LOT` picks the layout: A, or B (the carrier 1.5 cm further from the robot and 1.5 cm to
+  the left; the vial 3 cm further and 2 cm to the right). The station does not move.
+- A trial ends at full score held for 1 s, or at the run limit of {LIMIT} steps ({LIMIT_S} s).
+- Time per trial on one L40S: {TIMING}
+- `result.json` from the demo holds the score, the record and a trace every five steps.
+- The overhead camera sees the counter, the carrier and the vial, and the top of the station's cabinet. The send
+  tube's mouth is under the cabinet, out of its sight: the wrist cameras see it ({CAMERA_NOTE}).
+
+## Scoring
+
+Scored at the end of the trial.
+
+| Score | State at the end |
+|---|---|
+| 0 | The vial is not wholly inside the carrier. |
+| 0.25 | The whole vial is inside the carrier. |
+| 0.5 | And the lid is secured: swung shut to within 3 degrees, where its catch holds it. |
+| 0.75 | And the carrier's top is in the station's send tube (2 cm or more above the collar's lower edge), but the station has not taken it, or a gripper is within 3 cm of it, or it is still moving. |
+| 1.0 | The station has taken the carrier; both grippers are at least 3 cm from it; it is at rest (under 2 cm/s). |
+
+The whole trial scores 0, whatever the end state, if at any time:
+
+- the carrier's top enters the send tube (1 cm above the collar's lower edge, within the collar) with the lid not
+  secured;
+- the vial or the carrier falls off the counter (5 cm below its top).
+
+"Wholly inside" means both ends of the vial are within the carrier's bore, between its closed end and the rim of its
+mouth. "The station has taken the carrier" is the kit's rule (see "What the simulation simplifies"): the carrier's
+top is 7 cm up the send tube, within 8 mm of the tube's axis, and the carrier is within 6 degrees of upright.
+
+So the possible scores are 0, 0.25, 0.5, 0.75 and 1.0, and doing nothing scores 0. The score depends only on the
+state at the end and on those two events; nothing is added up over time.
+
+Ways through that were considered, and what they score:
+
+- Loading the carrier empty, lid shut: 0 (run below). The vial is not in it.
+- Loading the carrier with the lid not secured: 0 for the whole trial (run below).
+- Pushing the vial up the send tube without a carrier: 0. It is not in the carrier, and nothing holds it there.
+- Laying the carrier down to shut the lid: allowed; the tiers do not ask for the carrier to stand until it is loaded.
+
+## Scoring a real trial
+
+Tools: the trial video, a ruler, a protractor or a square-on photo of the carrier's top.
+
+1. Vial: look through the clear carrier. The vial is wholly below the rim of the mouth.
+2. Lid: it lies over the mouth and does not swing when the carrier is tilted or its edge is touched lightly (the
+   catch holds); on a photo from above, the lid's edge is within 2.5 mm of where it lies when shut (3 degrees at the
+   lid's far edge, 4.4 cm from its middle).
+3. In the tube: the carrier's top is 2 cm or more above the collar's lower edge (a mark on the carrier 2 cm below its
+   top is hidden by the collar).
+4. Taken: the station holds the carrier when the hand lets go (it does not fall), and both grippers are 3 cm away.
+5. The lid rule: on the video, the lid was shut before the carrier's top reached the collar.
+
+This procedure has not been tried on a physical rig.
+
+## The demo
+
+`demo.py` reaches 1.0 on both layouts. It never reads a part's state: every target comes from the layout constants
+and the kit's sizes, and the only feedback is each hand's own measured position and attitude, used to correct for the
+arm's sag and droop under load.
+
+{DEMO_TABLE}
+
+## Control runs
+
+{CONTROL_TABLE}
+
+## Dream-1
+
+{DREAM}
+
+## Building it for real
+
+- **Carrier.** A short swivel-lid carrier for a 110 mm pneumatic tube line, the size NHS hospital systems use
+  (a UK maker lists it as "approx ext. 104mmD x 228mmL"). Stand it on its closed end with its lid swung open.
+- **Station.** A bottom-loading station for a 110 mm line, mounted so that the lower edge of its entry is 1.2 m
+  above the floor (the height the NHS design guide gives), over a counter 0.9 m high; or, for a bench rig, the
+  station's send tube and entry collar alone on a wall bracket, 30 cm above the table.
+- **Vial.** A 13 dram amber prescription vial with a child-resistant cap, with thirty tablets in it.
+- **Check before a trial:** the carrier's lid swings freely and snaps shut; the station accepts and holds a carrier
+  pushed up into it by hand.
+- **Safety.** Light plastic parts and forces of a few newtons. Run the station with its blower off, or with a
+  destination that returns the carrier to the same station.
+
+Measure the real carrier and station first. Apart from the sizes listed under Sources, every size, mass and force
+here is an estimate (next section).
+
+## What the simulation simplifies
+
+- **Why a UK carrier and station.** The carriers used in most US hospitals are for 4 in and 6 in lines, open along
+  their side and close with latches. No maker's page that could be read gives their body size, weight or latch, and
+  a 4 in carrier is wider than these grippers open. The NHS-standard 110 mm short carrier has published sizes and a
+  body a gripper can close round, so it is used here.
+- **The station is mostly estimates.** From the design guide: that bottom-loading stations exist, the 1.2 m mounting
+  height, the 110 mm line. Estimates: the entry collar's shape (2 cm tall, widening to 13.2 cm), the send tube's bore
+  (105.4 mm, from a 2.3 mm wall), the cabinet's size and how far the tube hangs below it, the display.
+- **The station taking the carrier is a rule, not contact physics.** A real station holds a carrier that is pushed
+  up into its send tube with a catch. Here the kit holds the carrier (at the tube's axis, upright, its weight carried)
+  once its top is 7 cm up the tube, within 8 mm of the axis and within 6 degrees of upright. The 7 cm is an estimate.
+  The station does not check the lid; the scoring does.
+- **The lid's catch is a torque law on its pin,** a snap: a bump that resists shutting, beginning 10 degrees from
+  shut and reaching 0.06 N m at 5 degrees, then 0.06 N m holding the lid shut within 3 degrees. Further out the lid
+  stays where it is left (0.012 N m of friction). All of it is an estimate; the bump is taken to be as high as the
+  hold. It matters: with a bump half as high (0.03 N m) the lid could be shut on a carrier standing free (that
+  control scored 0.5), so "the carrier has to be held" rests on this estimate. The lid and the carrier's rim do not
+  collide with each other: the pin holds the lid at the rim's height.
+- **Carrier sizes that are estimates:** wall 3 mm (so the body is 86 mm across), the rings' places and width, the
+  closed end, the lid's size (88 mm across, 12 mm thick), the pin's place (47 mm from the axis, on a lug), the lid's
+  80 degree stop, and the weights (260 g and 30 g).
+- **The sealing rings are rigid** and 101 mm across: a real ring is 104 mm of hook-and-loop pile that gives a little
+  in the tube.
+- **The vial is one rigid piece** (no loose tablets), and there is no bag or padding round it, which a hospital's
+  procedure would usually ask for.
+- **Everything is rigid convex pieces**; round parts are 16-sided.
+- A gripper pad is rubber and meets the carrier and the vial over a small patch (4 mm).
+
+## Related tasks on the board
+
+- "Count ten tablets out of a stock bottle on a pill counting tray" (accepted) is the pharmacy step before this one.
+  It counts with a spatula; nothing is put in a container and sent.
+- "Hand a drink out a self-closing drive-thru window" (accepted) passes something through an opening that shuts.
+  Here a loaded container is pushed up into a tube that holds it.
+- "Put a baked wafer from the hotplate into a twist-lock single-wafer carrier" (accepted) loads a carrier and locks
+  its lid by twisting. This carrier's lid swings round a pin, and the carrier itself then has to be loaded into a
+  station.
+
+No accepted or pending task handles a pneumatic tube carrier or a tube station.
+
+## Sources
+
+- O*NET OnLine, 29-2052.00 Pharmacy Technicians: "471,200 employees" (2025); task: "Deliver medications or
+  pharmaceutical supplies to patients, nursing stations, or surgery."
+- NHS National Services Scotland, Scottish Health Technical Memorandum 08-04, "Pneumatic tube transport systems",
+  Part B (2015): the carrier table's row "110 Short Swivel top 110 800 80 228" (nominal tube 110 mm, bend radius
+  800 mm, internal diameter 80 mm, length 228 mm); "network tubing: 160mm or 110mm diameter"; 3.13: "The carrier lids
+  should be of the swivel pattern designed so that the lid is positively secured before loading the carrier into the
+  system (an insecure lid may be dislodged by the system)."; 3.25: "For bottom loading stations the mounting height
+  from the bottom of the station should be 1.2m above finished floor level."
+- A UK maker's listing of the carrier (quirepace.co.uk/product/110mm-short-carrier-blue/): "Short flip-top carrier
+  for 110mm Pneumatic Tube Systems, with dimensions approx ext. 104mmD x 228mmL". Its hospitals page: "used
+  extensively in over 100 NHS Hospitals to transport Samples, Drugs, Prescriptions"; "the primary applications for a
+  Pneumatic Tube System are for transporting Laboratory Specimens and Pharmaceutical Products".
+- A Canadian health authority's procedure (Alberta Health Services, REG01-110 Attachment C): "Key in the destination
+  code and press SEND." before "Place carrier into dispatcher"; "Close carrier and secure latches"; "Never force a
+  carrier closed." That order is why this scene starts with the station already waiting for a carrier.
+- How much such systems are used: a US university hospital's facilities report
+  (annualreport.fm.virginia.edu/2022/innovative-outcomes/tube-system-touch-up): "The system supports approximately
+  4,000 transactions a day (a transaction is each time a carrier travels through the system)."; a trade article by a
+  maker (hconews.com, 23 September 2020): "one of the 2,400 hospitals equipped with" its system; "Two out of every
+  ten carriers contain medication intended for patient care areas." Neither says who loads the stations or how many
+  workers do.
+- Vial: a distributor's listing of a 13 dram amber vial with child-resistant cap (calpaclab.com, PSA-AVCR13):
+  "Height (without cap): 65 mm", "Height (with cap): 69 mm", "Width: 32 mm".
+- A maker's table of tube sizes (air-log.com, flip-cap carriers): "124 x 2,3 mm" for its 124 mm tube; the 2.3 mm wall
+  is used here for the 110 mm tube as an estimate.

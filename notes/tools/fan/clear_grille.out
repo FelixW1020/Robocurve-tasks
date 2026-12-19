@@ -1,0 +1,89 @@
+AT THE FAN: hold azimuth, tool z (seat+16 mm): lowest arm point, joint room
+  az 90 closing 1 low 85 room 0.24 | low 85 room 0.24
+  az 90 closing -1 low 85 room 0.24 | low 85 room 0.24
+  az 105 closing 1 low 85 room 0.08 | low 85 room 0.15
+  az 105 closing -1 low 85 room 0.08 | low 85 room 0.15
+  az 120 closing 1 -- | low 85 room 0.06
+  az 120 closing -1 -- | low 85 room 0.06
+  az 135 closing 1 low 85 room 0.06 | low 85 room 0.14
+  az 135 closing -1 low 85 room 0.06 | low 85 room 0.14
+  az 150 closing 1 low 85 room 0.26 | low 85 room 0.27
+  az 150 closing -1 low 85 room 0.26 | low 85 room 0.27
+AT THE RACK (0.22, 0.46) height 0.10: world azimuth of the hold
+  az 180 closing 1 -- | -- | --
+  az 180 closing -1 -- | -- | --
+  az 195 closing 1 -- | -- | --
+  az 195 closing -1 -- | -- | --
+  az 210 closing 1 -- | -- | --
+  az 210 closing -1 -- | -- | --
+  az 225 closing 1 low 7 | low 7 | --
+  az 225 closing -1 low 7 | low 7 | --
+  az 240 closing 1 -- | low 7 | --
+  az 240 closing -1 -- | low 7 | --
+  az 255 closing 1 -- | -- | --
+  az 255 closing -1 -- | -- | --
+AT THE RACK (0.26, 0.44) height 0.10: world azimuth of the hold
+  az 180 closing 1 -- | -- | --
+  az 180 closing -1 -- | -- | --
+  az 195 closing 1 -- | -- | --
+  az 195 closing -1 -- | -- | --
+  az 210 closing 1 low 7 | low 7 | --
+  az 210 closing -1 -- | -- | --
+  az 225 closing 1 low 7 | low 7 | --
+  az 225 closing -1 low 7 | low 7 | --
+  az 240 closing 1 -- | -- | --
+  az 240 closing -1 -- | -- | --
+  az 255 closing 1 -- | -- | --
+  az 255 closing -1 -- | -- | --
+AT THE RACK (0.30, 0.40) height 0.10: world azimuth of the hold
+  az 180 closing 1 -- | -- | --
+  az 180 closing -1 -- | -- | --
+  az 195 closing 1 -- | -- | --
+  az 195 closing -1 -- | -- | --
+  az 210 closing 1 low 7 | low 7 | --
+  az 210 closing -1 -- | -- | --
+  az 225 closing 1 -- | low 7 | --
+  az 225 closing -1 -- | low 7 | --
+  az 240 closing 1 -- | -- | --
+  az 240 closing -1 -- | -- | --
+  az 255 closing 1 -- | -- | --
+  az 255 closing -1 -- | -- | --
+AT THE RACK (0.22, 0.46) height 0.12: world azimuth of the hold
+  az 180 closing 1 -- | -- | --
+  az 180 closing -1 -- | -- | --
+  az 195 closing 1 -- | -- | --
+  az 195 closing -1 -- | -- | --
+  az 210 closing 1 -- | -- | --
+  az 210 closing -1 -- | -- | --
+  az 225 closing 1 -- | low 27 | --
+  az 225 closing -1 -- | low 27 | --
+  az 240 closing 1 -- | -- | --
+  az 240 closing -1 -- | -- | --
+  az 255 closing 1 -- | -- | --
+  az 255 closing -1 -- | -- | --
+AT THE RACK (0.26, 0.44) height 0.12: world azimuth of the hold
+  az 180 closing 1 -- | -- | --
+  az 180 closing -1 -- | -- | --
+  az 195 closing 1 -- | -- | --
+  az 195 closing -1 -- | -- | --
+  az 210 closing 1 low 27 | low 27 | --
+  az 210 closing -1 -- | -- | --
+  az 225 closing 1 -- | low 27 | --
+  az 225 closing -1 -- | low 27 | --
+  az 240 closing 1 -- | -- | --
+  az 240 closing -1 -- | -- | --
+  az 255 closing 1 -- | -- | --
+  az 255 closing -1 -- | -- | --
+AT THE RACK (0.30, 0.40) height 0.12: world azimuth of the hold
+  az 180 closing 1 -- | -- | --
+  az 180 closing -1 -- | -- | --
+  az 195 closing 1 -- | -- | --
+  az 195 closing -1 -- | -- | --
+  az 210 closing 1 low 27 | low 27 | --
+  az 210 closing -1 -- | -- | --
+  az 225 closing 1 -- | -- | --
+  az 225 closing -1 -- | -- | --
+  az 240 closing 1 -- | -- | --
+  az 240 closing -1 -- | -- | --
+  az 255 closing 1 -- | -- | --
+  az 255 closing -1 -- | -- | --

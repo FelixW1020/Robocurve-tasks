@@ -1,0 +1,22 @@
+{
+  "title": "Salt an icy walkway section the right way: scatter rock salt thin and even from a hand scoop, no piles, none on the lawn",
+  "category": "Impact on jobs",
+  "keywords": [
+    "snow and ice removal",
+    "rock salt",
+    "de-icing",
+    "scatter",
+    "hand scoop",
+    "groundskeeping",
+    "janitorial",
+    "granular material"
+  ],
+  "instruction": "This walk has been shovelled but is still icy. Salt it with the scoop: a thin, even scatter over the whole walk, about a grain every three inches, no piles and nothing on the grass. Then put the scoop back on the bricks with what is left in it.",
+  "context": "The common fault in salting is too much. \"More salt does not mean more melting\" and \"Salt should not be in visible piles\" (a city's salting guide); the rate is \"about 1 pound of salt per 250 square feet\", \"no more than 4 lbs. of salt per 1,000 square feet\", with crystals \"spaced about 2 to 3 inches apart\" (a university winter salt guide). The extra pits concrete, kills grass and ends up in streams. It is winter work for janitors and cleaners (O*NET 37-2011.00; 2,432,600 employed in 2025: \"Remove snow from sidewalks, driveways, or parking areas, using snowplows, snow blowers, or snow shovels, or spread snow-melting chemicals.\") and landscaping and groundskeeping workers (37-3011.00; 1,188,600: \"Shovel snow from walks, driveways, or parking lots, and spread salt in those areas.\"); O*NET lists both as supplemental tasks. The scoop holds nearly twice what this walk needs: the skill is letting out a few grains at a time while moving, covering every part, and stopping.",
+  "setup": "Cm from the midpoint between the arm bases, x away from the robot, y left; heights above the table, which stands in for the ground. Walk, fixed: two grey concrete patio stones sold as 16 x 16 in (40.6 x 40.6, 4.5 thick), side by side, edges touching, covering x 31.5 to 72.1, y -40.6 to 40.6. It is scored as eight 20.3 cm squares, four to a stone (chalk lines on a real rig). Turf, fixed: a strip of green artificial turf 12 wide and 1.2 high along the walk's whole far edge (x 72.1 to 84.1). Bricks, fixed: two red clay bricks of modular size (9.2 x 19.4 x 5.7 each) stacked flat, long side across, covering x 22.0 to 31.2, y -9.7 to 9.7, top 11.4 up. Scoop, loose: a 5 oz one-piece cast-aluminium scoop, 18.3 long, bowl 12.1 long x 6.0 wide x 4.0 high and open at its lip, handle 6.2 long x 1.7 x 1.4, about 80 g. It lies on the bricks with its bowl toward the walk and its handle toward the robot, 3.6 of the handle overhanging the bricks' near edge; the middle of the handle is at (21.5, 0), 14.0 up. Salt, loose: 80 grains of coarse rock salt, each about 4 mm and 0.14 g (11 g in all), in one layer on the rear of the scoop's floor. Both arms start in their rest pose. Layout B (SALT_LOT=B): walk x 32.5 to 73.1, y -38.6 to 42.6; the turf along the walk's right-hand end (y -50.6 to -38.6) instead of its far edge; bricks and scoop moved with the walk (handle at (22.5, 2)).",
+  "scoring": "Scored at the end from one photo taken from above. A grain counts for the walk square its centre is over, for the turf if it lies on the turf, for the scoop if it is in the bowl, and as stray anywhere else. 0 if any square holds more than 20 grains (a pile), if the walk holds more than 69 in all (the scoop emptied), or if more than 20 grains lie off the walk. Otherwise: 0 until four squares hold at least 2 grains; 0.25 when at least four do; 0.5 when all eight do; 0.75 when all eight hold 2 to 10; 1.0 when also the walk holds no more than 46 grains in all (6.4 g, the guides' upper rate for its 3.55 square feet), no more than 2 lie on the turf and no more than 3 elsewhere, the scoop is back on the bricks (middle of its handle within 3 cm of where it started, underside within 5 mm of the bricks' top, level within 10 degrees, at rest), both grippers are at least 3 cm from it and every grain is at rest; held for 1 s, this ends the run. Doing nothing scores 0.",
+  "run_limit": "1,600 steps (80 s at 20 Hz)",
+  "reset_notes": "Brush the walk, the turf and the tray under them clean; refill the scoop to 11 g of sifted rock salt (grains held on 1/8 in mesh that pass 1/4 in mesh), spread on the rear of its floor; lay it back on the bricks. Wipe salt dust off the gripper pads at the end of a session.",
+  "fidelity": "SCORES_PENDING",
+  "scores": "SCORES_PENDING"
+}

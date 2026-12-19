@@ -1,0 +1,36 @@
+joint (0.30, +0.02, 0.170):  L hold: 1 solution(s)
+   R seat half   arms   52 mm (tip_right-tip_left); right hand to tube    4 mm; its lowest point  119 mm above the table
+   R back off    arms  107 mm (tip_right-tip_left); right hand to tube   88 mm; its lowest point  119 mm above the table
+   R sweep from  arms   28 mm (tip_right-tip_left); right hand to tube   47 mm; its lowest point  119 mm above the table
+   R sweep to    arms   21 mm (tip_right-tip_right); right hand to tube    7 mm; its lowest point  119 mm above the table
+   R push from   arms   20 mm (gripper-tip_left); right hand to tube   49 mm; its lowest point  119 mm above the table
+   R push to     arms   26 mm (tip_right-tip_left); right hand to tube   13 mm; its lowest point  119 mm above the table
+   R nut out     arms  111 mm (tip_right-tip_left); right hand to tube   55 mm; its lowest point  119 mm above the table
+   R nut in 0    arms   84 mm (tip_right-tip_left); right hand to tube   27 mm; its lowest point  119 mm above the table
+   R nut in 90   arms   75 mm (tip_right-tip_right); right hand to tube   11 mm; its lowest point  136 mm above the table
+   R nut in 180  arms   85 mm (tip_right-tip_right); right hand to tube   27 mm; its lowest point  119 mm above the table
+   L hold: to tube 23 mm (above the leg), lowest point 48 mm above the table
+   L take elbow  ok, lowest point 34 mm above the table
+   L under joint ok, lowest point 28 mm above the table
+   R gasket up   ok, lowest point 23 mm above the table
+   R gasket on   ok, lowest point 147 mm above the table
+   R take clamp  OUT OF REACH
+   R carry       ok, lowest point 119 mm above the table
+joint (0.30, +0.04, 0.180):  L hold: 1 solution(s)
+   R seat half   arms   52 mm (tip_right-tip_left); right hand to tube    4 mm; its lowest point  129 mm above the table
+   R back off    arms  107 mm (tip_right-tip_left); right hand to tube   88 mm; its lowest point  129 mm above the table
+   R sweep from  arms   28 mm (tip_right-tip_left); right hand to tube   47 mm; its lowest point  129 mm above the table
+   R sweep to    arms   21 mm (tip_right-tip_right); right hand to tube    7 mm; its lowest point  129 mm above the table
+   R push from   arms   20 mm (gripper-tip_left); right hand to tube   49 mm; its lowest point  129 mm above the table
+   R push to     arms   26 mm (tip_right-tip_left); right hand to tube   13 mm; its lowest point  129 mm above the table
+   R nut out     arms  111 mm (tip_right-tip_left); right hand to tube   55 mm; its lowest point  129 mm above the table
+   R nut in 0    arms   84 mm (tip_right-tip_left); right hand to tube   27 mm; its lowest point  129 mm above the table
+   R nut in 90   arms   75 mm (tip_right-tip_right); right hand to tube   11 mm; its lowest point  146 mm above the table
+   R nut in 180  arms   85 mm (tip_right-tip_right); right hand to tube   27 mm; its lowest point  129 mm above the table
+   L hold: to tube 23 mm (above the leg), lowest point 58 mm above the table
+   L take elbow  ok, lowest point 34 mm above the table
+   L under joint ok, lowest point 38 mm above the table
+   R gasket up   ok, lowest point 23 mm above the table
+   R gasket on   ok, lowest point 147 mm above the table
+   R take clamp  OUT OF REACH
+   R carry       ok, lowest point 129 mm above the table

@@ -1,0 +1,37 @@
+plan: {'level': {'first': -225.0, 'swap': -25.0, 'last': 155.0, 'sense': 1.0, 'room': 0.2, 'lo': -250.0, 'hi': -25.0, 'back': 0.2}, 'upright': {'first': 130.0, 'swap': -70.0, 'last': -250.0, 'sense': -1.0, 'room': 0.3, 'lo': -70.0, 'hi': 155.0, 'back': 0.1}, 'out_span': (-250.0, -25.0, [(-250, 85), (-245, 85), (-240, 85), (-235, 85), (-230, 85), (-225, 85), (-220, 85), (-215, 85), (-210, 85), (-205, 85), (-200, 85), (-195, 85), (-190, 85), (-185, 85), (-180, 85), (-175, 85), (-170, 85), (-165, 85), (-160, 85), (-155, 85), (-150, 85), (-145, 85), (-140, 80), (-135, 70), (-130, 40), (-125, 15), (-120, 5), (-115, 0), (-110, 5), (-105, 5), (-30, 50), (-25, 75)]), 'out': {'yaw': -100.0}}
+phase                    steps  ik mm  roomL  roomR  jump                arms mm         L-drone mm  Ltip         R-drone mm  Rtip  low mm          arm low
+pick                   1-  157   0.01   1.00   0.09  0.03    219 tip_ri/link4 @66     277    link2@138    256     50  gripper@153     -3       4    19 R tip_right
+level turn           158-  345   0.34   0.05   0.12  0.16    131 tip_le/tip_le@198     89  gripper@183     36     50  gripper@228     -3     108    72 L tip_right
+level exchange       346-  592   0.01   0.07   0.09  0.09     19 tip_le/tip_le@465     51  gripper@393     -3     50  gripper@348     -3     108    72 L tip_right
+level turn on        593-  792   0.01   0.07   0.12  0.05    139 tip_le/tip_le@630    118  gripper@753     36     50  gripper@684     -3     108    72 L tip_right
+to upright           793- 1018   0.01   0.07   0.09  0.07     22 tip_le/tip_ri@840     50  gripper@966     -3     50  gripper@795     -3      73    72 L tip_right
+upright turn        1019- 1216   0.01   0.07   1.00  0.05    231  link4/tip_le@1110    50  gripper@1023    -3    196  gripper@1038   176      78    85   R link2
+upright exchange    1217- 1559   0.01   0.07   0.10  0.12     28 tip_le/tip_le@1464    50  gripper@1446    -3     19    link4@1440    -3      39    75 R tip_left
+upright turn on     1560- 1661   0.01   0.07   1.00  0.05    231  link4/tip_le@1653    50  gripper@1653    -3    196  gripper@1608   176      78    85   R link2
+to level            1662- 1830   0.01   0.07   1.00  0.09    229 tip_ri/tip_le@1824    50  gripper@1824    -3    162  gripper@1824   129      73    84 L gripper
+put down            1831- 2212   0.01   0.02   0.09  0.07     23 tip_ri/tip_ri@1935    50  gripper@1833    -3     51  gripper@2067    -3       4    19 R tip_right
+   least joint room: pick               L joint (3, 1)  R joint (4, 52)
+   least joint room: level turn         L joint (5, 199)  R joint (6, 341)
+   least joint room: level exchange     L joint (5, 592)  R joint (4, 492)
+   least joint room: level turn on      L joint (5, 593)  R joint (6, 690)
+   least joint room: to upright         L joint (5, 793)  R joint (4, 888)
+   least joint room: upright turn       L joint (4, 1105)  R joint (2, 1019)
+   least joint room: upright exchange   L joint (4, 1217)  R joint (5, 1268)
+   least joint room: upright turn on    L joint (4, 1560)  R joint (3, 1560)
+   least joint room: to level           L joint (4, 1662)  R joint (3, 1662)
+   least joint room: put down           L joint (5, 1965)  R joint (4, 1882)
+  step   118 pick             right takes   off 0.00 mm 0.00 deg
+  step   412 level exchange   left  takes   off 0.00 mm 0.00 deg
+  step   426 level exchange   right lets go off 0.00 mm 0.00 deg
+  step   533 level exchange   right takes   off 0.00 mm 0.00 deg
+  step   547 level exchange   left  lets go off 0.00 mm 0.00 deg
+  step   859 to upright       left  takes   off 0.00 mm 0.00 deg
+  step   873 to upright       right lets go off 0.00 mm 0.00 deg
+  step  1326 upright exchange right takes   off 0.00 mm 0.00 deg
+  step  1340 upright exchange left  lets go off 0.00 mm 0.00 deg
+  step  1465 upright exchange left  takes   off 0.00 mm 0.00 deg
+  step  1479 upright exchange right lets go off 0.00 mm 0.00 deg
+  step  1923 put down         right takes   off 0.00 mm 0.00 deg
+  step  1937 put down         left  lets go off 0.00 mm 0.00 deg
+  step  2085 put down         right lets go off 0.00 mm 0.00 deg
+steps 2212 level bins 36 plumb bins 36 level_done True both_done True dropped False stands True on pad True low mm 4.5 score 1.0

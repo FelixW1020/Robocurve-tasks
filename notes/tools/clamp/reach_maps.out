@@ -1,0 +1,63 @@
+
+R level, pointing left, fingers above/below (right), tool point 0.200 above the table; rows x, columns y -0.20..+0.12; number = lowest point of the arm above the table (cm), . = out of reach
+  x=0.16   .   .    8   9   9   8   9   9   9
+  x=0.21   .   .    8   8   8   9   9   9   9
+  x=0.26   .   .    9   9   9   9   8   8   9
+  x=0.31   .   .    8   8   9   8   8   9   9
+  x=0.36   .   .    9   8   9   8   9   9   8
+  x=0.41   .   .    9   9   9   9   8   8   9
+  x=0.46   .   .    8   8   8   9   9   9   9
+
+R level, pointing left, fingers above/below (right), tool point 0.140 above the table; rows x, columns y -0.20..+0.12; number = lowest point of the arm above the table (cm), . = out of reach
+  x=0.16   .   .    9   9   9   9   9   8   9
+  x=0.21   .   .    9   9   9   9   8   9   9
+  x=0.26   .   .    8   8   8   9   8   9   9
+  x=0.31   .   .    8   8   9   9   9   9   8
+  x=0.36   .   .    9   9   9   8   8   8   9
+  x=0.41   .   .    8   8   9   9   9   9   9
+  x=0.46   .   .    9   9   9   9   9   9   9
+
+R level, pointing forward, fingers side by side (right), tool point 0.200 above the table; rows x, columns y -0.20..+0.12; number = lowest point of the arm above the table (cm), . = out of reach
+  x=0.16   .   .   .   .   .   .   .   .   . 
+  x=0.21    9   9   8   8   9   9   8   8   9
+  x=0.26    9   9   8   9   9   8   8   9   9
+  x=0.31    9   8   8   9   9   9   9   9   8
+  x=0.36    8   9   9   9   9   8   9   9   8
+  x=0.41    9   9   9   9   8   8   9   8   9
+  x=0.46    9   9   8   9   8   9   8   9   9
+
+R down, closing along y (right), tool point 0.150 above the table; rows x, columns y -0.20..+0.12; number = lowest point of the arm above the table (cm), . = out of reach
+  x=0.16    8   9   9   9   9   8   9   8  . 
+  x=0.21    9   9   9   9   8   8   9  .   . 
+  x=0.26    9   9   9   8   8   9   9  .   . 
+  x=0.31    9   8   9   9   8   9  .   .   . 
+  x=0.36    9   9   8   9  .   .   .   .   . 
+  x=0.41    9   9  .   .   .   .   .   .   . 
+  x=0.46   .   .   .   .   .   .   .   .   . 
+
+R down, closing along y (right), tool point 0.040 above the table; rows x, columns y -0.20..+0.12; number = lowest point of the arm above the table (cm), . = out of reach
+  x=0.16    3   3   3   3   3   3   3   3   3
+  x=0.21    3   3   3   3   3   3   3   3   3
+  x=0.26    3   3   3   3   3   3   3   3   3
+  x=0.31    3   3   3   3   3   3   3   3  . 
+  x=0.36    3   3   3   3   3   3   3  .   . 
+  x=0.41    3   3   3   3   3  .   .   .   . 
+  x=0.46    3   3   3  .   .   .   .   .   . 
+
+L level, pointing right, fingers above/below (left), tool point 0.130 above the table; rows x, columns y -0.12..+0.24; number = lowest point of the arm above the table (cm), . = out of reach
+  x=0.16    8   8   8  .   .   .   .   .   .   . 
+  x=0.21    8   8   8   8   8  .    8  .   .   . 
+  x=0.26    8   8   8   8   8   8   8  .   .   . 
+  x=0.31    8   8   8   8   8   8   8  .   .   . 
+  x=0.36    8   8   8   8   8   8   8  .   .   . 
+  x=0.41    8   8   8   8   8   8   8  .   .   . 
+  x=0.46    8   8   8   8   8   8   8  .   .   . 
+
+L level, pointing right, fingers above/below (left), tool point 0.080 above the table; rows x, columns y -0.12..+0.24; number = lowest point of the arm above the table (cm), . = out of reach
+  x=0.16   .   .   .   .   .   .   .   -2  -2  -2
+  x=0.21    3  .   .   .   .   .   .   .   .   . 
+  x=0.26    3   3  .   .   .   .    3  .   .   . 
+  x=0.31    3   3   3   3  .   .    3  .   .   . 
+  x=0.36    3   3   3   3   3   3   3  .   .   . 
+  x=0.41    3   3   3   3   3   3   3  .   .   . 
+  x=0.46    3   3   3   3   3   3   3  .   .   . 

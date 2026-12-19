@@ -1,0 +1,59 @@
+{
+  "lot": "A",
+  "task_score": 1.0,
+  "success": true,
+  "steps": 941,
+  "script_steps": null,
+  "worst_ik": {
+    "left": {
+      "mm": 0.09,
+      "deg": 0.01
+    },
+    "right": {
+      "mm": 0.09,
+      "deg": 0.02
+    }
+  },
+  "sheets": {
+    "sheet_1": {
+      "color": "pink",
+      "where": "pink",
+      "tilt_deg": 0.0,
+      "pos_cm": [
+        35.8,
+        1.3,
+        75.2
+      ]
+    },
+    "sheet_2": {
+      "color": "white",
+      "where": "white",
+      "tilt_deg": 0.0,
+      "pos_cm": [
+        52.8,
+        0.5,
+        75.2
+      ]
+    },
+    "sheet_3": {
+      "color": "yellow",
+      "where": "yellow",
+      "tilt_deg": 0.0,
+      "pos_cm": [
+        19.9,
+        1.4,
+        75.2
+      ]
+    },
+    "sheet_4": {
+      "color": "pink",
+      "where": "pink",
+      "tilt_deg": 0.0,
+      "pos_cm": [
+        36.0,
+        1.5,
+        75.2
+      ]
+    }
+  }
+}

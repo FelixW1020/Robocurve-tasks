@@ -1,0 +1,2 @@
+Time per trial on one L40S: about 4.5 minutes for the demo (372 steps, with start-up) while three other runs shared
+  the GPU; 6 minutes for the 600-step Dream-1 run. No run was timed alone.

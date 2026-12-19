@@ -1,0 +1,35 @@
+=== centre 0.24 0.0
+  right top-down z0.165 yaws ok: [0, 30, 60, 210, 240, 270, 300, 330]
+  right top-down z0.185 yaws ok: []
+  right level rim z0.160 210:n 225:n 240:n 255:n 270:n 285:n
+  right level rim z0.175 210:Y 225:n 240:n 255:Y 270:n 285:n
+  left blade hold z0.150 45:- 60:- 75:- 90:- 105:- 120:n 135:n 150:+ 165:+ 180:+
+  left blade hold z0.175 45:- 60:- 75:- 90:- 105:- 120:n 135:n 150:+ 165:+ 180:+
+=== centre 0.24 -0.08
+  right top-down z0.165 yaws ok: [0, 30, 60, 210, 240, 270, 300, 330]
+  right top-down z0.185 yaws ok: [0, 30, 60, 210, 240, 270, 300, 330]
+  right level rim z0.160 210:n 225:n 240:n 255:n 270:n 285:n
+  right level rim z0.175 210:n 225:n 240:n 255:n 270:n 285:n
+  left blade hold z0.150 45:- 60:- 75:- 90:- 105:- 120:n 135:+ 150:+ 165:+ 180:+
+  left blade hold z0.175 45:- 60:- 75:- 90:- 105:- 120:n 135:+ 150:+ 165:+ 180:+
+=== centre 0.24 -0.14
+  right top-down z0.165 yaws ok: [0, 30, 60, 210, 240, 270, 300, 330]
+  right top-down z0.185 yaws ok: [0, 30, 60, 210, 240, 270, 300, 330]
+  right level rim z0.160 210:n 225:n 240:n 255:n 270:n 285:n
+  right level rim z0.175 210:n 225:n 240:n 255:n 270:n 285:n
+  left blade hold z0.150 45:- 60:- 75:- 90:- 105:- 120:n 135:+ 150:+ 165:+ 180:+
+  left blade hold z0.175 45:- 60:- 75:- 90:- 105:- 120:n 135:+ 150:+ 165:+ 180:+
+=== centre 0.2 -0.1
+  right top-down z0.165 yaws ok: [0, 30, 60, 210, 240, 270, 300, 330]
+  right top-down z0.185 yaws ok: [0, 30, 60, 210, 240, 270, 300, 330]
+  right level rim z0.160 210:n 225:n 240:n 255:n 270:n 285:n
+  right level rim z0.175 210:n 225:n 240:n 255:n 270:n 285:n
+  left blade hold z0.150 45:- 60:- 75:- 90:- 105:- 120:n 135:+ 150:+ 165:+ 180:+
+  left blade hold z0.175 45:- 60:- 75:- 90:- 105:- 120:n 135:+ 150:+ 165:+ 180:+
+=== centre 0.28 -0.12
+  right top-down z0.165 yaws ok: [0, 30, 60, 210, 240, 270, 300, 330]
+  right top-down z0.185 yaws ok: [0, 30, 60, 210, 240, 270, 300, 330]
+  right level rim z0.160 210:n 225:n 240:n 255:n 270:n 285:n
+  right level rim z0.175 210:n 225:n 240:n 255:n 270:n 285:n
+  left blade hold z0.150 45:- 60:- 75:- 90:- 105:- 120:n 135:+ 150:+ 165:+ 180:+
+  left blade hold z0.175 45:- 60:- 75:- 90:- 105:- 120:n 135:+ 150:+ 165:+ 180:+
